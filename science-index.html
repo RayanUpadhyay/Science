@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Science Notes</title>
+<meta name="description" content="Short, clear science notes: biology, chemistry, physics and space.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Rubik:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #1a1a1a; --muted: #666; --line: #ddd; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: #fff; color: var(--ink); font-family: "Rubik", system-ui, sans-serif; font-size: 17px; line-height: 1.4; }
+  [hidden] { display: none !important; }
+  a { color: inherit; }
+
+
+  /* ===== the science notes front page ===== */
+  .sci { --paper:#F7F9FC; --sink:#0F2A3D; --soft:#3E5568; --teal:#0E7C86; --lime:#B6E36B; --rule:#DCE3EC; background:var(--paper); color:var(--sink); min-height:100vh; font-family:"Rubik", sans-serif; }
+  .sci a { color:var(--teal); }
+  .sci button { font-family:inherit; }
+  .s-top { border-bottom:1px solid var(--rule); background:rgba(255,255,255,.92); backdrop-filter:blur(8px); position:sticky; top:0; z-index:20; }
+  .s-top .in { max-width:1080px; margin:0 auto; padding:12px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .s-brand { display:flex; align-items:center; gap:10px; font:800 23px/1 "Fraunces", Georgia, serif; color:var(--sink)!important; text-decoration:none; white-space:nowrap; }
+  .s-brand i { font-style:normal; display:grid; place-items:center; width:36px; height:36px; border-radius:10px; background:var(--teal); color:#fff; font-size:19px; }
+  .s-nav { display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; }
+  .s-nav button { border:0; background:none; color:var(--sink); opacity:.75; font-weight:500; font-size:15px; padding:8px 10px; border-radius:8px; cursor:pointer; white-space:nowrap; }
+  .s-nav button:hover { opacity:1; background:#EEF3F7; }
+  .s-hero { max-width:1080px; margin:0 auto; padding:52px 24px 20px; display:grid; grid-template-columns:1.25fr .75fr; gap:40px; align-items:center; }
+  .s-kicker { margin:0 0 12px!important; font-size:13px!important; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--teal)!important; }
+  .s-hero h1 { margin:0; font:800 clamp(36px,5.4vw,60px)/1.04 "Fraunces", Georgia, serif; letter-spacing:-.02em; }
+  .s-hero p { color:var(--soft); font-size:19px; line-height:1.55; max-width:540px; }
+  .s-search { display:flex; align-items:center; gap:10px; max-width:520px; background:#fff; border:1px solid var(--rule); border-radius:14px; padding:12px 16px; box-shadow:0 2px 8px rgba(15,42,61,.06); }
+  .s-search input { flex:1; min-width:0; border:0; outline:0; font:inherit; font-size:17px; color:var(--sink); background:none; }
+  .s-stats { display:flex; gap:22px; margin-top:20px; flex-wrap:wrap; }
+  .s-stats div { font-size:14px; color:var(--soft); } .s-stats b { display:block; font:800 26px/1.1 "Fraunces", Georgia, serif; color:var(--sink); }
+  .s-atom { justify-self:center; width:min(260px,62vw); aspect-ratio:1; position:relative; }
+  .s-atom .nuc { position:absolute; inset:41%; border-radius:50%; background:radial-gradient(circle at 35% 35%,#FF9F7A,#E4572E); }
+  .s-atom .orb { position:absolute; inset:6%; border:3px solid var(--teal); border-radius:50%; opacity:.75; animation:sciSpin 9s linear infinite; }
+  .s-atom .orb:before { content:""; position:absolute; left:50%; top:-9px; width:15px; height:15px; margin-left:-7px; border-radius:50%; background:var(--teal); }
+  .s-atom .o1 { transform:scaleY(.42); } .s-atom .o2 { transform:rotate(60deg) scaleY(.42); animation-duration:7s; } .s-atom .o3 { transform:rotate(-60deg) scaleY(.42); animation-duration:11s; }
+  @keyframes sciSpin { to { rotate:360deg; } }
+  .s-main { max-width:1080px; margin:0 auto; padding:12px 24px 40px; }
+  .s-sec { margin-top:56px; scroll-margin-top:76px; }
+  .s-sec h2 { font:800 32px/1.1 "Fraunces", Georgia, serif; margin:0 0 16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .s-sec h2 span { font:600 12px/1 "Rubik", sans-serif; letter-spacing:.1em; text-transform:uppercase; padding:6px 10px; border-radius:999px; background:#E3F2F3; color:var(--teal); }
+  .s-sec h2 span:empty { display:none; }
+  .s-lead { color:var(--soft); margin:-6px 0 16px; }
+  .s-tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+  .s-tabs button { border:1px solid var(--rule); background:#fff; color:var(--sink); border-radius:999px; padding:8px 14px; font-size:15px; font-weight:500; cursor:pointer; }
+  .s-tabs button[aria-selected="true"] { background:var(--sink); border-color:var(--sink); color:#fff; }
+  .s-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:18px; }
+  .s-card { background:#fff; border:1px solid var(--rule); border-radius:18px; padding:22px; box-shadow:0 1px 2px rgba(15,42,61,.05); }
+  .s-card .meta { display:flex; justify-content:space-between; font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#7A8C9B; margin-bottom:8px; }
+  .s-card h3 { margin:0 0 8px; font:800 21px/1.2 "Fraunces", Georgia, serif; }
+  .s-card p { margin:0; color:var(--soft); font-size:16px; line-height:1.55; }
+  .s-card code, .s-card .eq { display:block; margin-top:12px; padding:10px 12px; border-radius:10px; background:#F0F4F8; font:500 15px/1.4 ui-monospace,Menlo,monospace; color:var(--sink); }
+  .s-card ul { margin:12px 0 0; padding-left:20px; color:var(--soft); font-size:15px; line-height:1.5; }
+  .s-card ul[hidden] { display:none; }
+  .s-more { margin-top:12px; border:0; background:none; color:var(--teal); font-weight:600; font-size:14px; padding:0; cursor:pointer; }
+  .s-empty { color:var(--soft); }
+  .s-fact { margin-top:28px; padding:26px 28px; border-radius:22px; background:var(--sink); color:#fff; display:grid; grid-template-columns:auto 1fr auto; gap:22px; align-items:center; }
+  .s-fact b { font:800 34px/1 "Fraunces", Georgia, serif; color:var(--lime); }
+  .s-fact p { margin:0; font-size:18px; line-height:1.5; color:#D8E6F0; }
+  .s-ghost { border:1px solid rgba(255,255,255,.3); background:none; color:#fff; border-radius:999px; padding:8px 14px; cursor:pointer; white-space:nowrap; }
+  /* periodic table */
+  .pt-wrap { overflow-x:auto; padding-bottom:6px; }
+  .pt { display:grid; grid-template-columns:repeat(18,minmax(44px,1fr)); gap:3px; min-width:820px; }
+  .pt button { aspect-ratio:1; border:0; border-radius:6px; padding:2px; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#0F2A3D; line-height:1; }
+  .pt button small { font-size:9px; opacity:.7; } .pt button b { font-size:16px; }
+  .pt button:hover, .pt button.on { outline:3px solid var(--sink); outline-offset:-1px; }
+  .pt .gap { grid-column:1/-1; height:10px; }
+  .pt-info { margin-top:14px; padding:16px 18px; border-radius:14px; background:#fff; border:1px solid var(--rule); display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  .pt-info b { font:800 22px/1 "Fraunces", Georgia, serif; } .pt-info span { color:var(--soft); }
+  .pt-key { display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:12px; font-size:13px; color:var(--soft); }
+  .pt-key i { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+  /* calculators */
+  .calc .row { display:grid; grid-template-columns:1fr; gap:8px; margin-top:12px; }
+  .s-cards > * { min-width:0; } .calc input { width:100%; } .calc label span { flex:none; } .calc label em { flex:none; }
+  .calc label, .conv label { display:flex; align-items:center; gap:10px; font-size:14px; color:var(--soft); }
+  .calc label span { width:104px; } .calc label em { font-style:normal; width:44px; color:#7A8C9B; }
+  .calc input, .conv input, .s-filter { flex:1; min-width:0; border:1px solid var(--rule); border-radius:10px; padding:9px 11px; font:inherit; font-size:16px; color:var(--sink); background:#FBFCFE; }
+  .calc .go { margin-top:12px; border:0; background:var(--teal); color:#fff; border-radius:10px; padding:10px 14px; font-weight:600; cursor:pointer; }
+  .calc .out { margin-top:10px; font-weight:600; min-height:1.4em; }
+  .s-conv { margin-top:18px; } .conv { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:12px; }
+  .s-small { font-size:13px!important; margin-top:10px!important; }
+  /* constants */
+  .s-tablewrap { overflow-x:auto; background:#fff; border:1px solid var(--rule); border-radius:18px; }
+  .s-table { width:100%; border-collapse:collapse; font-size:15px; }
+  .s-table th, .s-table td { text-align:left; padding:12px 16px; border-bottom:1px solid var(--rule); }
+  .s-table tr:last-child td { border-bottom:0; } .s-table th { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:#7A8C9B; }
+  .s-table td:nth-child(3) { font-family:ui-monospace,Menlo,monospace; white-space:nowrap; }
+  .s-table .tag { font-size:12px; padding:3px 8px; border-radius:999px; background:#EEF3F7; color:var(--soft); }
+  /* quiz */
+  .quiz { max-width:680px; }
+  .quiz .q { font:800 22px/1.25 "Fraunces", Georgia, serif; margin:6px 0 14px; }
+  .quiz .opts { display:grid; gap:8px; }
+  .quiz .opts button { text-align:left; border:1px solid var(--rule); background:#FBFCFE; border-radius:12px; padding:12px 14px; font-size:16px; cursor:pointer; color:var(--sink); }
+  .quiz .opts button.right { background:#E4F6E5; border-color:#62B567; } .quiz .opts button.wrong { background:#FDE8E4; border-color:#E4572E; }
+  .quiz .why { margin-top:12px; color:var(--soft); min-height:1.4em; }
+  .quiz .bar { height:6px; background:#EEF3F7; border-radius:3px; overflow:hidden; } .quiz .bar i { display:block; height:100%; background:var(--teal); }
+  .quiz .next { margin-top:14px; border:0; background:var(--sink); color:#fff; border-radius:10px; padding:10px 16px; font-weight:600; cursor:pointer; }
+  /* glossary */
+  .s-filter { width:100%; max-width:360px; margin-bottom:16px; }
+  .gloss { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:10px 24px; margin:0; }
+  .gloss div { padding:12px 0; border-bottom:1px solid var(--rule); }
+  .gloss dt { font-weight:700; } .gloss dd { margin:4px 0 0; color:var(--soft); font-size:15px; line-height:1.45; }
+  .s-foot { max-width:1080px; margin:0 auto; padding:28px 24px 48px; border-top:1px solid var(--rule); display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; color:#6A7F90; font-size:14px; }
+  .lab-btn { font:500 14px "Rubik", sans-serif; cursor:pointer; border:1px solid var(--rule); background:#fff; color:#6A7F90; border-radius:999px; padding:6px 14px; }
+  .lab-btn:hover { color:var(--sink); border-color:#B9C6D4; }
+  .back-notes { position:absolute; top:14px; left:14px; }
+  @media (max-width:760px){ .s-top .in{padding:10px 16px} .s-brand{font-size:20px} .s-nav button{font-size:14px;padding:8px 7px} .s-hero{grid-template-columns:1fr;padding:32px 16px 10px;gap:20px} .s-atom{display:none} .s-main{padding:8px 16px 32px} .s-fact{grid-template-columns:1fr;gap:12px} .s-cards{grid-template-columns:1fr} .conv{grid-template-columns:1fr} .back-notes{position:static;margin-bottom:12px} .s-foot{padding:24px 16px 40px} .s-sec{margin-top:44px} }
+  @media (max-width:560px){ .s-top .in{flex-direction:column;align-items:flex-start;gap:6px} .s-nav{width:100%} .s-sec{scroll-margin-top:104px} }
+  @media (prefers-reduced-motion: reduce){ .s-atom .orb{animation:none} }
+
+  /* note reader, revision tracker, flashcards, timer */
+  .s-card.note { display:flex; flex-direction:column; }
+  .s-card.note p { flex:1; }
+  .s-card .meta .rag { display:inline-flex; align-items:center; gap:5px; }
+  .rag i, .s-dot { display:inline-block; width:9px; height:9px; border-radius:50%; background:#C9D3DD; }
+  .rag-r i, .s-dot.r { background:#E4572E; } .rag-a i, .s-dot.a { background:#F2A93B; } .rag-g i, .s-dot.g { background:#3FA45B; }
+  .s-open { margin-top:14px; align-self:flex-start; border:0; background:none; color:var(--teal); font-weight:600; font-size:14px; padding:0; cursor:pointer; }
+  .s-card h3 button { all:unset; cursor:pointer; } .s-card h3 button:hover { text-decoration:underline; text-underline-offset:3px; }
+  .s-read { position:fixed; inset:0; z-index:60; background:rgba(15,42,61,.45); display:flex; justify-content:center; align-items:flex-start; overflow-y:auto; padding:32px 16px; }
+  .s-read article { background:#fff; color:var(--sink); width:100%; max-width:760px; border-radius:20px; padding:30px 34px 28px; box-shadow:0 20px 60px rgba(15,42,61,.25); position:relative; }
+  .s-read .crumb { font-size:13px; color:#7A8C9B; font-weight:600; letter-spacing:.04em; }
+  .s-read h2 { font:800 clamp(28px,4vw,38px)/1.1 "Fraunces", Georgia, serif; margin:6px 0 4px; }
+  .s-read .byline { font-size:13px; color:#7A8C9B; margin-bottom:18px; }
+  .s-read h3 { font:700 15px/1.3 "Rubik", sans-serif; text-transform:uppercase; letter-spacing:.08em; color:var(--teal); margin:24px 0 8px; }
+  .s-read p, .s-read li { font-size:17px; line-height:1.6; color:var(--soft); }
+  .s-read ul { padding-left:20px; margin:0; } .s-read li { margin:4px 0; }
+  .s-read .eq { display:inline-block; margin-top:4px; padding:10px 14px; border-radius:10px; background:#F0F4F8; font:500 16px/1.4 ui-monospace,Menlo,monospace; }
+  .s-box { border-radius:14px; padding:14px 16px; margin-top:10px; font-size:16px; line-height:1.55; }
+  .s-box b { display:block; font-size:13px; text-transform:uppercase; letter-spacing:.07em; margin-bottom:4px; }
+  .s-box.tip { background:#E7F5F6; } .s-box.tip b { color:var(--teal); }
+  .s-box.oops { background:#FDF0EC; } .s-box.oops b { color:#C2410C; }
+  .s-exam { border:1px solid var(--rule); border-radius:14px; padding:16px 18px; margin-top:10px; }
+  .s-exam .qq { display:flex; justify-content:space-between; gap:12px; font-size:17px; color:var(--sink); line-height:1.5; }
+  .s-exam .qq em { font-style:normal; white-space:nowrap; font-weight:600; color:#7A8C9B; }
+  .s-exam textarea { width:100%; margin-top:12px; min-height:70px; border:1px solid var(--rule); border-radius:10px; padding:10px 12px; font:inherit; font-size:16px; color:var(--sink); background:#FBFCFE; resize:vertical; }
+  .s-exam .ms { margin-top:12px; background:#F4F7FA; border-radius:10px; padding:12px 14px; }
+  .s-exam .ms ul { padding-left:18px; } .s-exam .ms li { font-size:15px; margin:3px 0; }
+  .s-btn { border:1px solid var(--rule); background:#fff; color:var(--sink); border-radius:10px; padding:9px 14px; font-size:15px; font-weight:500; cursor:pointer; }
+  .s-btn:hover { border-color:#B9C6D4; } .s-btn.pri { background:var(--teal); border-color:var(--teal); color:#fff; }
+  .s-conf { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  .s-conf button { display:inline-flex; align-items:center; gap:7px; }
+  .s-conf button[aria-pressed="true"] { background:var(--sink); border-color:var(--sink); color:#fff; }
+  .s-read .x { position:absolute; top:14px; right:14px; width:38px; height:38px; border-radius:50%; border:1px solid var(--rule); background:#fff; font-size:20px; line-height:1; cursor:pointer; color:var(--soft); }
+  .s-read .pn { display:flex; justify-content:space-between; gap:10px; margin-top:28px; padding-top:18px; border-top:1px solid var(--rule); }
+  .s-read .pn button { max-width:48%; text-align:left; } .s-read .pn button:last-child { text-align:right; margin-left:auto; }
+  .s-read .terms { display:flex; flex-wrap:wrap; gap:8px; }
+  .s-read .terms span { background:#F0F4F8; border-radius:999px; padding:5px 11px; font-size:14px; color:var(--soft); }
+  body.s-noscroll { overflow:hidden; }
+  .rv { display:grid; grid-template-columns:1.4fr 1fr; gap:18px; }
+  .rv-sub { display:grid; grid-template-columns:130px 1fr 54px; gap:12px; align-items:center; margin-top:10px; font-size:15px; }
+  .rv-bar { height:10px; border-radius:5px; background:#EEF3F7; overflow:hidden; display:flex; }
+  .rv-bar i { display:block; height:100%; } .rv-bar .g { background:#3FA45B; } .rv-bar .a { background:#F2A93B; } .rv-bar .r { background:#E4572E; }
+  .rv-sub span:last-child { text-align:right; color:#7A8C9B; font-variant-numeric:tabular-nums; }
+  .rv-big { font:800 40px/1 "Fraunces", Georgia, serif; } .rv-key { display:flex; gap:14px; flex-wrap:wrap; font-size:13px; color:var(--soft); margin-top:14px; }
+  .rv-key span { display:inline-flex; align-items:center; gap:6px; }
+  .rv-next { margin-top:16px; padding-top:14px; border-top:1px solid var(--rule); font-size:15px; color:var(--soft); }
+  .rv-next button { all:unset; cursor:pointer; color:var(--teal); font-weight:600; }
+  .tm-time { font:800 56px/1 "Fraunces", Georgia, serif; font-variant-numeric:tabular-nums; margin:8px 0 4px; }
+  .tm-mode { display:flex; gap:6px; margin-top:4px; } .tm-mode button { padding:6px 11px; font-size:14px; }
+  .tm-mode button[aria-pressed="true"] { background:var(--sink); border-color:var(--sink); color:#fff; }
+  .tm-row { display:flex; gap:8px; margin-top:14px; }
+  .fc { max-width:560px; }
+  .fc-card { width:100%; min-height:200px; border:1px solid var(--rule); border-radius:18px; background:#fff; padding:26px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; cursor:pointer; font:inherit; color:var(--sink); box-shadow:0 1px 2px rgba(15,42,61,.05); }
+  .fc-card b { font:800 30px/1.15 "Fraunces", Georgia, serif; } .fc-card p { font-size:18px; line-height:1.5; color:var(--soft); margin:0; }
+  .fc-card small { margin-top:14px; font-size:13px; color:#7A8C9B; }
+  .fc-row { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; align-items:center; } .fc-row .n { margin-left:auto; font-size:14px; color:#7A8C9B; }
+  .s-foot .cols { display:flex; gap:28px; flex-wrap:wrap; } .s-foot .cols span { display:block; }
+  .s-foot .cols b { color:var(--sink); font-weight:600; display:block; margin-bottom:4px; }
+  .s-moved { position:fixed; inset:0; z-index:100; background:rgba(15,42,61,.55); display:grid; place-items:center; padding:16px; font-family:"Rubik", system-ui, sans-serif; }
+  .s-moved div { background:#fff; color:#0F2A3D; max-width:440px; width:100%; border-radius:20px; padding:28px; box-shadow:0 20px 60px rgba(0,0,0,.25); }
+  .s-moved h2 { margin:0 0 8px; font:800 26px/1.15 "Fraunces", Georgia, serif; }
+  .s-moved p { margin:0 0 18px; color:#3E5568; line-height:1.55; }
+  .s-moved a { display:inline-block; background:#0E7C86; color:#fff; text-decoration:none; font-weight:600; border-radius:10px; padding:11px 16px; margin-right:8px; }
+  .s-moved button { border:0; background:none; color:#6A7F90; font:inherit; cursor:pointer; padding:11px 6px; }
+  @media (max-width:760px){ .rv{grid-template-columns:1fr} .rv-sub{grid-template-columns:100px 1fr 46px} .s-read{padding:0} .s-read article{border-radius:0;min-height:100%;padding:22px 18px 28px} .s-read .x{position:sticky;float:right;top:8px} }
+
+  /* header */
+  .head { position: relative; text-align: center; padding: 64px 20px 8px; }
+  .pills { position: absolute; top: 14px; right: 14px; display: flex; gap: 8px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px; text-decoration: none; background: #fff;
+    border: 2px solid var(--line); border-radius: 12px; padding: 7px 14px; font-weight: 500;
+  }
+  .pill:hover, .pill:focus-visible { border-color: var(--ink); outline: none; }
+  .logo { margin: 0; font-family: "Permanent Marker", cursive; line-height: 0.95; font-weight: 400; }
+  .logo .top { display: block; font-size: clamp(22px, 4.2vw, 40px); letter-spacing: 0.02em; }
+  .logo .main { display: inline-flex; align-items: center; gap: 0.12em; font-size: clamp(64px, 14vw, 140px); }
+  .logo .joy { font-size: 0.55em; display: inline-block; transform: rotate(10deg); }
+  .tagline { margin: 10px 0 0; font-size: 1.25em; color: #333; }
+
+  /* controls */
+  .bar {
+    position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    border-bottom: 2px solid var(--line);
+  }
+  .bar-in { max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .search {
+    flex: 1 1 220px; max-width: 360px; font: inherit; padding: 9px 14px;
+    border: 2.5px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink);
+  }
+  .search:focus { outline: 3px solid #2563c9; outline-offset: 2px; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 4px; scrollbar-width: none; }
+  .chip {
+    flex: none; font: 500 0.95em "Rubik", sans-serif; cursor: pointer; white-space: nowrap;
+    border: 2.5px solid var(--ink); border-radius: 999px; padding: 6px 14px; background: #fff; color: var(--ink);
+    box-shadow: 0 3px 0 var(--ink);
+  }
+  .chip:hover { background: #f3f3f3; }
+  .chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .chip:focus-visible { outline: 3px solid #2563c9; outline-offset: 3px; }
+
+  /* sections */
+  main { max-width: 1240px; margin: 0 auto; padding: 10px 24px 40px; }
+  .sec { margin-top: 44px; }
+  .sec-h { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; }
+  .sec-h h2 {
+    margin: 0; font: 400 clamp(26px, 3.4vw, 36px) "Permanent Marker", cursive;
+    background: var(--c); color: var(--ci); padding: 2px 16px 4px; border: 3px solid var(--ink);
+    border-radius: 12px; transform: rotate(-1.5deg);
+  }
+  .sec-h .count { color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 22px; }
+  .card {
+    display: flex; flex-direction: column; text-decoration: none; color: var(--ink);
+    border: 3px solid var(--ink); border-radius: 16px; overflow: hidden; background: #fff;
+    box-shadow: 0 5px 0 var(--ink); transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card:hover { transform: translateY(-4px) rotate(-1deg); box-shadow: 0 9px 0 var(--ink); }
+  .card:nth-child(even):hover { transform: translateY(-4px) rotate(1deg); }
+  .card:focus-visible { outline: 3px solid #2563c9; outline-offset: 4px; }
+  .card img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; background: #eee; border-bottom: 3px solid var(--ink); }
+  .card span { padding: 8px 10px 10px; font-weight: 700; font-size: 0.95em; line-height: 1.2; background: var(--c); color: var(--ci); flex: 1; }
+  .empty { text-align: center; color: var(--muted); padding: 60px 20px; font-size: 1.15em; }
+
+  footer { max-width: 1240px; margin: 0 auto; padding: 30px 24px 50px; color: var(--muted); text-align: center; border-top: 2px solid var(--line); }
+  footer p { margin: 6px 0; }
+
+  /* player */
+  .player { position: fixed; inset: 0; z-index: 20; background: #111; display: flex; flex-direction: column; }
+  .p-bar {
+    display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: #fff;
+    border-bottom: 3px solid var(--ink); flex-wrap: wrap;
+  }
+  .p-title { flex: 1; min-width: 0; margin: 0; font: 400 clamp(20px, 3vw, 30px) "Permanent Marker", cursive; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .btn {
+    font: 500 0.95em "Rubik", sans-serif; cursor: pointer; text-decoration: none; white-space: nowrap;
+    border: 2.5px solid var(--ink); border-radius: 999px; padding: 6px 14px; background: #fff; color: var(--ink);
+    box-shadow: 0 3px 0 var(--ink); display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover { background: #f3f3f3; }
+  .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+  .btn:focus-visible { outline: 3px solid #2563c9; outline-offset: 3px; }
+  .p-stage { position: relative; flex: 1; }
+  .p-stage .loading { position: absolute; inset: 0; display: grid; place-items: center; color: #aaa; font-size: 1.2em; }
+  .p-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; }
+
+  @media (max-width: 640px) {
+    .pills { position: static; justify-content: center; margin-bottom: 18px; }
+    .head { padding-top: 18px; }
+    .grid { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 16px; }
+    .bar-in, main { padding-left: 16px; padding-right: 16px; }
+    .p-bar .hide-sm { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card { transition: none; }
+    .card:hover, .card:nth-child(even):hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="sci" id="sci">
+  <header class="s-top"><div class="in">
+    <a class="s-brand" href="#" data-go="top"><i>⚛</i>Science Notes</a>
+    <nav class="s-nav" aria-label="Sections">
+      <button data-go="notes">Notes</button><button data-go="revise">My revision</button><button data-go="table">Periodic table</button><button data-go="tools">Calculators</button><button data-go="quiz">Quiz</button><button data-go="flash">Flashcards</button><button data-go="glossary">Glossary</button>
+    </nav>
+  </div></header>
+  <section class="s-hero" id="top">
+    <div>
+      <p class="s-kicker">Revision notes · KS3 &amp; GCSE level</p>
+      <h1>Science, explained in five minutes or less.</h1>
+      <p>Short, clear notes on the big ideas in biology, chemistry, physics, the human body, Earth and space, with the key equations and nothing you don’t need.</p>
+      <label class="s-search"><span aria-hidden="true">🔎</span><input id="sSearch" type="search" placeholder="Search notes, e.g. enzymes, waves, pH" autocomplete="off"></label>
+      <div class="s-stats" id="sStats"></div>
+    </div>
+    <div class="s-atom" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="nuc"></div></div>
+  </section>
+  <main class="s-main">
+    <div class="s-fact"><b>Did you know?</b><p id="sFact"></p><button class="s-ghost" id="sFactNext" type="button">Another fact →</button></div>
+
+    <section class="s-sec" id="notes">
+      <h2>Notes <span id="sNoteCount"></span></h2>
+      <div class="s-tabs" id="sTabs" role="tablist"></div>
+      <div class="s-cards" id="sCards"></div>
+      <p class="s-empty" id="sEmpty" hidden>No notes match that search.</p>
+    </section>
+
+    <section class="s-sec" id="revise">
+      <h2>My revision <span>Saved on this device</span></h2>
+      <p class="s-lead">Rate each note red, amber or green as you go, and work on the reds first.</p>
+      <div class="rv">
+        <div class="s-card" id="rvBox"></div>
+        <div class="s-card">
+          <h3>Study timer</h3>
+          <div class="tm-mode" id="tmMode"><button class="s-btn" data-m="25" aria-pressed="true">Focus 25</button><button class="s-btn" data-m="5" aria-pressed="false">Break 5</button><button class="s-btn" data-m="15" aria-pressed="false">Long break 15</button></div>
+          <div class="tm-time" id="tmTime">25:00</div>
+          <div class="s-small" id="tmToday" style="color:var(--soft)"></div>
+          <div class="tm-row"><button class="s-btn pri" id="tmGo" type="button">Start</button><button class="s-btn" id="tmReset" type="button">Reset</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="s-sec" id="table">
+      <h2>Periodic table <span>118 elements</span></h2>
+      <p class="s-lead">Tap an element to see its details. Colours show the element family.</p>
+      <div class="pt-wrap"><div class="pt" id="pt"></div></div>
+      <div class="pt-info" id="ptInfo"><b>Pick an element</b><span>Its atomic number, symbol and family will show here.</span></div>
+      <div class="pt-key" id="ptKey"></div>
+    </section>
+
+    <section class="s-sec" id="tools">
+      <h2>Calculators <span>Fill in two, get the third</span></h2>
+      <div class="s-cards" id="sCalcs"></div>
+      <div class="s-card s-conv">
+        <h3>Temperature converter</h3>
+        <div class="conv"><label>°C<input id="tC" type="number" step="any" value="20"></label><label>°F<input id="tF" type="number" step="any"></label><label>K<input id="tK" type="number" step="any"></label></div>
+        <p class="s-small">K = °C + 273.15 · °F = °C × 9/5 + 32</p>
+      </div>
+    </section>
+
+    <section class="s-sec" id="constants">
+      <h2>Constants <span>SI units</span></h2>
+      <div class="s-tablewrap"><table class="s-table"><thead><tr><th>Quantity</th><th>Symbol</th><th>Value</th><th></th></tr></thead><tbody id="sConst"></tbody></table></div>
+    </section>
+
+    <section class="s-sec" id="quiz">
+      <h2>Quick quiz <span id="qBest"></span></h2>
+      <p class="s-lead">Ten questions at a time. Pick a topic or mix them all.</p>
+      <div class="s-tabs" id="qTopics" role="tablist"></div>
+      <div class="s-card quiz" id="qBox"></div>
+    </section>
+
+    <section class="s-sec" id="flash">
+      <h2>Flashcards <span id="fcCount"></span></h2>
+      <p class="s-lead">Read the term, say the definition out loud, then flip. Cards you get right drop out of the pile.</p>
+      <div class="fc" id="fcBox"></div>
+    </section>
+
+    <section class="s-sec" id="glossary">
+      <h2>Glossary <span id="gCount"></span></h2>
+      <input class="s-filter" id="gFilter" type="search" placeholder="Filter terms" autocomplete="off">
+      <dl class="gloss" id="gList"></dl>
+    </section>
+  </main>
+  <footer class="s-foot">
+    <div class="cols">
+      <span><b>Science Notes</b>Free revision notes for KS3 and GCSE science.</span>
+      <span><b>Subjects</b>Biology · Chemistry · Physics<br>Human body · Earth · Space</span>
+      <span><b>Your progress</b>Ratings, quiz scores and timer<br>are saved in this browser only.</span>
+    </div>
+    <button class="lab-btn" id="labBtn" type="button">🧪 Open the lab</button>
+  </footer>
+  <div class="s-read" id="sRead" hidden><article role="dialog" aria-modal="true" aria-labelledby="sReadT" tabindex="-1" id="sReadA"></article></div>
+</div>
+
+<div id="home" hidden>
+  <header class="head">
+    <button class="btn back-notes" id="backNotes" type="button">← back to notes</button>
+    <h1 class="logo"><span class="top">Unblocked</span><span class="main">GAMES<span class="joy" aria-hidden="true">🕹️</span></span></h1>
+    <p class="tagline" id="tagline">free games, no downloads. just click and play.</p>
+  </header>
+
+  <div class="bar">
+    <div class="bar-in">
+      <input class="search" id="search" type="search" placeholder="Search games..." aria-label="Search games" autocomplete="off">
+      <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+    </div>
+  </div>
+
+  <main id="list"></main>
+
+  <footer>
+    <p>Game collection from <a href="https://github.com/Gams-Offline/Gams" target="_blank" rel="noopener">Gams</a> by mountain658. Flash games run on <a href="https://ruffle.rs" target="_blank" rel="noopener">Ruffle</a>.</p>
+    <p>All games belong to their original creators.</p>
+  </footer>
+</div>
+
+<div class="player" id="player" hidden>
+  <div class="p-bar">
+    <a class="btn" href="#lab" id="pBack">← all games</a>
+    <h2 class="p-title" id="pTitle"></h2>
+    <button class="btn" id="pFull" type="button">⛶ <span class="hide-sm">fullscreen</span></button>
+    <a class="btn hide-sm" id="pNew" href="#" target="_blank" rel="noopener">↗ new tab</a>
+  </div>
+  <div class="p-stage">
+    <div class="loading">loading...</div>
+    <iframe id="pFrame" title="Game" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+  </div>
+</div>
+
+<script>
+const LIST = [{"section": "Basic"}, {"name": "Stickman Hook", "href": "g/stickmanhook.html", "img": "img/stickmanhook.png"}, {"name": "Drive Mad", "href": "g/g/drivemad/drivemad.html", "img": "img/drivemad.png"}, {"name": "2048", "href": "g/2048.html", "img": "img/2048.png"}, {"name": "Cookie Clicker", "href": "g/g/cookie/index.html", "img": "img/cookieclicker.png"}, {"name": "Cube Field", "href": "g/g/cubefield/index.html", "img": "img/cubefield.png"}, {"name": "Spacebar Clicker", "href": "g/spacebarclicker.html", "img": "img/spacebarclicker.png"}, {"name": "Offline Paradise", "href": "g/offlineparadise.html", "img": "img/offlineparadise.png"}, {"name": "Sand Game", "href": "g/sandgame.html", "img": "img/sandgame.png"}, {"name": "Agario Lite", "href": "g/agariolite.html", "img": "img/agariolite.png"}, {"name": "Evil Glitch", "href": "g/evilglitch.html", "img": "img/evilglitch.png"}, {"name": "Its Raining Boxes", "href": "g/itsrainingboxes.html", "img": "img/itsrainingboxes.png"}, {"name": "T Rex", "href": "g/trex.html", "img": "img/trex.png"}, {"name": "Stack", "href": "g/stack.html", "img": "img/stack.png"}, {"name": "Rolling Forests", "href": "g/rollingforests.html", "img": "img/rollingforests.png"}, {"name": "Radius Raid", "href": "g/radiusraid.html", "img": "img/radiusraid.png"}, {"name": "Mountain Maze", "href": "g/mountainmaze.html", "img": "img/mountainmaze.png"}, {"name": "Fluid Simulator", "href": "g/fluidsimulator.html", "img": "img/fluidsimulator.png"}, {"name": "Edge Not Found", "href": "g/edgenotfound.html", "img": "img/edgenotfound.png"}, {"name": "Ninja vs EVILCORP", "href": "g/ninjavsevilcorp.html", "img": "img/ninjavsevilcorp.png"}, {"name": "Geometry Dash", "href": "g/geometrydash.html", "img": "img/geometrydash.png"}, {"name": "Wordle", "href": "g/wordle.html", "img": "img/wordle.png"}, {"name": "Paper IO 2", "href": "g/paperio2.html", "img": "img/paperio2.png"}, {"section": "Unity"}, {"name": "Slope", "href": "g/slope.html", "img": "img/slope.png"}, {"name": "Burrito Bison", "href": "g/g/burritobison/burritobison.html", "img": "img/burritobison.png"}, {"name": "Tube Jumpers", "href": "g/tubejumpers.html", "img": "img/tubejumpers.png"}, {"name": "Hole IO", "href": "g/holeio.html", "img": "img/holeio.png"}, {"name": "Madalin Stunt Cars", "href": "g/g/madalinstuntcars/madalinstuntcars.html", "img": "img/madalinstuntcars.png"}, {"name": "Glass City", "href": "g/g/glasscity/glasscity.html", "img": "img/glasscity.png"}, {"name": "Tunnel Rush", "href": "g/g/tunnelrush/tunnelrush.html", "img": "img/tunnelrush.png"}, {"name": "Tanuki Sunset", "href": "g/g/tanukisunset/tanukisunset.html", "img": "img/tanukisunset.png"}, {"name": "A Dance of Fire and Ice", "href": "g/g/fireice/index.html", "img": "img/adanceoffireandice.png"}, {"name": "Game Inside a Game", "href": "g/g/gameinsideagame/index.html", "img": "img/gameinsideagame.png"}, {"name": "Cell Machine", "href": "g/g/cellmachine/index.html", "img": "img/cellmachine.png"}, {"name": "Slope 2", "href": "g/g/slope2/index.html", "img": "img/slope2.png"}, {"name": "Ai Creatures", "href": "g/g/aicreatures/index.html", "img": "img/aicreatures.png"}, {"name": "Grey Box Testing", "href": "g/g/greybox/index.html", "img": "img/greyboxtesting.png"}, {"section": "Retrogaming"}, {"name": "Celeste", "href": "g/celeste.html", "img": "img/celeste.png"}, {"name": "Just One Boss", "href": "g/justoneboss.html", "img": "img/justoneboss.png"}, {"section": "Henry Stickmin Flash"}, {"name": "Breaking The Bank", "href": "g/breakingthebank.html", "img": "img/breakingthebank.png"}, {"name": "Escaping The Prison", "href": "g/escapingtheprison.html", "img": "img/escapingtheprison.png"}, {"name": "Stealing The Diamond", "href": "g/stealingthediamond.html", "img": "img/stealingthediamond.png"}, {"name": "Infiltrating The Airship", "href": "g/infiltratingtheairship.html", "img": "img/infiltratingtheairship.png"}, {"name": "Fleeing The Complex", "href": "g/fleeingthecomplex.html", "img": "img/fleeingthecomplex.png"}, {"section": "Flash"}, {"name": "Bloxorz", "href": "g/bloxorz.html", "img": "img/bloxorz.png"}, {"name": "Tetris", "href": "g/tetris.html", "img": "img/tetris.png"}, {"name": "Flood Runner 4", "href": "g/floodrunner4.html", "img": "img/floodrunner4.png"}, {"name": "Raft Wars", "href": "g/raftwars.html", "img": "img/raftwars.png"}, {"name": "Raft Wars 2", "href": "g/raftwars2.html", "img": "img/raftwars2.png"}, {"name": "Worlds Hardest Game", "href": "g/worldshardestgame.html", "img": "img/worldshardestgame.png"}, {"name": "The Impossible Quiz", "href": "g/theimpossiblequiz.html", "img": "img/theimpossiblequiz.png"}, {"name": "Learn To Fly Idle", "href": "g/learntoflyidle.html", "img": "img/learntoflyidle.png"}, {"name": "Learn To Fly 1", "href": "g/learntofly1.html", "img": "img/learntofly1.png"}, {"name": "Learn To Fly 2", "href": "g/learntofly2.html", "img": "img/learntofly2.png"}, {"name": "Learn To Fly 3", "href": "g/learntofly3.html", "img": "img/learntofly3.png"}, {"name": "Bloons Tower Defense 1", "href": "g/bloonstowerdefense1.html", "img": "img/bloonstowerdefense1.png"}, {"name": "Bloons Tower Defense 2", "href": "g/bloonstowerdefense2.html", "img": "img/bloonstowerdefense2.png"}, {"name": "Bloons Tower Defense 5", "href": "g/bloonstowerdefense5.html", "img": "img/bloonstowerdefense5.png"}, {"name": "Cat Ninja", "href": "g/catninja.html", "img": "img/catninja.png"}, {"name": "Pacman", "href": "g/pacman.html", "img": "img/pacman.png"}, {"name": "1 on 1 Soccer", "href": "g/1on1soccer.html", "img": "img/1on1soccer.png"}, {"name": "QWOP", "href": "g/qwop.html", "img": "img/qwop.png"}, {"name": "Use Boxmen", "href": "g/useboxmen.html", "img": "img/useboxmen.png"}, {"name": "40x Escape", "href": "g/40xescape.html", "img": "img/40xescape.png"}, {"name": "Stickman Life", "href": "g/stickmanlife.html", "img": "img/stickmanlife.png"}, {"name": "Duck Life 1", "href": "g/ducklife1.html", "img": "img/ducklife1.png"}, {"name": "Duck Life 2", "href": "g/ducklife2.html", "img": "img/ducklife2.png"}, {"name": "Duck Life 3", "href": "g/ducklife3.html", "img": "img/ducklife3.png"}, {"name": "Duck Life 4", "href": "g/ducklife4.html", "img": "img/ducklife4.png"}, {"name": "Duck Life 5", "href": "g/ducklife5.html", "img": "img/ducklife5.png"}, {"section": "Tools"}, {"name": "Ruffle Flash Player", "href": "g/g/Ruffle/Ruffle.html", "img": "img/ruffleflashplayer.png"}, {"name": "Code Editor", "href": "g/codeeditor.html", "img": "img/codeeditor.png", "type": "raw"}];
+
+const SECTIONS = {
+  "Basic":                { label: "Arcade",          c: "#ffd95a", ci: "#1a1a1a" },
+  "Unity":                { label: "3D Games",        c: "#2563c9", ci: "#fff" },
+  "Retrogaming":          { label: "Pixel Games",     c: "#e8443a", ci: "#fff" },
+  "Henry Stickmin Flash": { label: "Henry Stickmin",  c: "#1f7a4a", ci: "#fff" },
+  "Flash":                { label: "Flash Classics",  c: "#f59e0b", ci: "#1a1a1a" },
+  "Tools":                { label: "Extras",          c: "#e6e8ee", ci: "#1a1a1a" }
+};
+
+/* build game objects */
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const games = [];
+let sec = "";
+LIST.forEach(item => {
+  if (item.section) { sec = item.section; return; }
+  games.push({ ...item, id: slug(item.name), sec });
+});
+const byId = Object.fromEntries(games.map(g => [g.id, g]));
+const realCount = games.filter(g => g.sec !== "Tools").length;
+document.getElementById("tagline").textContent = `${realCount} free games, no downloads. just click and play.`;
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("games:" + k) ?? localStorage.getItem("rayan-games:" + k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("games:" + k, JSON.stringify(v)); localStorage.removeItem("rayan-games:" + k); } catch {} }
+};
+
+/* filters */
+let filter = "all";
+const chips = document.getElementById("chips");
+const chipDefs = [["all", "All"], ["recent", "Recently played"], ...Object.entries(SECTIONS).map(([k, v]) => [k, v.label])];
+chipDefs.forEach(([key, label]) => {
+  const b = document.createElement("button");
+  b.className = "chip"; b.type = "button"; b.dataset.key = key; b.textContent = label;
+  b.addEventListener("click", () => { filter = key; render(); });
+  chips.appendChild(b);
+});
+
+function card(g) {
+  const s = SECTIONS[g.sec] || SECTIONS.Tools;
+  const a = document.createElement("a");
+  a.className = "card";
+  a.href = "#" + g.id;
+  a.style.setProperty("--c", s.c);
+  a.style.setProperty("--ci", s.ci);
+  if (g.type === "raw") { a.href = g.href; a.target = "_blank"; a.rel = "noopener"; }
+  const img = document.createElement("img");
+  img.src = g.img; img.alt = ""; img.loading = "lazy"; img.decoding = "async";
+  const name = document.createElement("span");
+  name.textContent = g.name;
+  a.append(img, name);
+  return a;
+}
+
+function section(title, list, colors) {
+  const wrap = document.createElement("section");
+  wrap.className = "sec";
+  wrap.style.setProperty("--c", colors.c);
+  wrap.style.setProperty("--ci", colors.ci);
+  const h = document.createElement("div"); h.className = "sec-h";
+  const h2 = document.createElement("h2"); h2.textContent = title;
+  const n = document.createElement("span"); n.className = "count"; n.textContent = list.length === 1 ? "1 game" : `${list.length} games`;
+  h.append(h2, n);
+  const grid = document.createElement("div"); grid.className = "grid";
+  list.forEach(g => grid.appendChild(card(g)));
+  wrap.append(h, grid);
+  return wrap;
+}
+
+function render() {
+  chips.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.key === filter ? "true" : "false"));
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  const out = document.getElementById("list");
+  out.textContent = "";
+  const match = g => !q || g.name.toLowerCase().includes(q);
+  const recent = store.get("recent", []).map(id => byId[id]).filter(Boolean);
+
+  if (filter === "recent") {
+    const list = recent.filter(match);
+    if (list.length) out.appendChild(section("Recently played", list, { c: "#ffd6e8", ci: "#1a1a1a" }));
+    else out.innerHTML = '<p class="empty">Nothing here yet. Play something and it\u2019ll show up here.</p>';
+    return;
+  }
+  if (filter === "all" && !q && recent.length) {
+    out.appendChild(section("Recently played", recent.slice(0, 6), { c: "#ffd6e8", ci: "#1a1a1a" }));
+  }
+  let shown = 0;
+  Object.entries(SECTIONS).forEach(([key, s]) => {
+    if (filter !== "all" && filter !== key) return;
+    const list = games.filter(g => g.sec === key && match(g));
+    if (!list.length) return;
+    shown += list.length;
+    out.appendChild(section(s.label, list, s));
+  });
+  if (!shown) {
+    const p = document.createElement("p"); p.className = "empty";
+    p.textContent = `No games match \u201c${q}\u201d. Try a different word.`;
+    out.appendChild(p);
+  }
+}
+document.getElementById("search").addEventListener("input", render);
+
+/* player */
+const player = document.getElementById("player");
+const frame = document.getElementById("pFrame");
+let homeScroll = 0;
+function route() {
+  const g = byId[location.hash.slice(1)];
+  if (g && g.type !== "raw") {
+    if (player.hidden) homeScroll = window.scrollY;
+    document.getElementById("pTitle").textContent = g.name;
+    document.getElementById("pNew").href = g.href;
+    if (frame.getAttribute("src") !== g.href) frame.src = g.href;
+    player.hidden = false;
+    document.body.style.overflow = "hidden";
+    document.title = "Science Notes";
+    const recent = [g.id, ...store.get("recent", []).filter(id => id !== g.id)].slice(0, 12);
+    store.set("recent", recent);
+    setTimeout(() => frame.focus(), 300);
+  } else {
+    if (!player.hidden) {
+      player.hidden = true;
+      frame.removeAttribute("src");
+      document.body.style.overflow = "";
+      document.title = "Science Notes";
+      render();
+      requestAnimationFrame(() => window.scrollTo(0, homeScroll));
+    }
+    showLab(location.hash === "#lab");
+  }
+}
+document.getElementById("pFull").addEventListener("click", () => {
+  const el = frame;
+  if (document.fullscreenElement) document.exitFullscreen();
+  else if (el.requestFullscreen) el.requestFullscreen();
+  else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+});
+window.addEventListener("hashchange", route);
+
+/* the notes are the front page; the games sit behind the lab button (#lab), and game links (#slope) still open directly */
+function showLab(on) {
+  document.getElementById("sci").hidden = on;
+  document.getElementById("home").hidden = !on;
+}
+document.getElementById("labBtn").addEventListener("click", () => { location.hash = "lab"; window.scrollTo(0, 0); });
+document.getElementById("backNotes").addEventListener("click", () => { history.pushState("", document.title, location.pathname + location.search); showLab(false); window.scrollTo(0, 0); });
+
+render();
+route();
+</script>
+<script>
+/* ===== Science Notes content ===== */
+const SUBJECTS = [
+  { k: "bio", name: "Biology", tag: "Life", ico: "🧬" },
+  { k: "chem", name: "Chemistry", tag: "Matter", ico: "⚗️" },
+  { k: "phys", name: "Physics", tag: "Forces & energy", ico: "🧲" },
+  { k: "body", name: "Human body", tag: "Systems", ico: "🫀" },
+  { k: "earth", name: "Earth science", tag: "Our planet", ico: "🌋" },
+  { k: "space", name: "Space", tag: "The universe", ico: "🪐" }
+];
+// [subject, title, summary, [key points], equation?]
+const NOTES = [
+  ["bio", "Cells", "Every living thing is made of cells, the smallest unit of life. Animal and plant cells are eukaryotic (they have a nucleus); bacteria are prokaryotic (no nucleus).", ["The nucleus holds the DNA and controls the cell.", "Mitochondria release energy through respiration; ribosomes make proteins.", "Plant cells also have a cell wall, chloroplasts and a large permanent vacuole."]],
+  ["bio", "Photosynthesis", "Plants use light energy to turn carbon dioxide and water into glucose, releasing oxygen. It happens in the chloroplasts, using the green pigment chlorophyll.", ["It is endothermic: energy is taken in from light.", "Rate is limited by light intensity, CO₂ concentration and temperature.", "Glucose is used for respiration, or stored as starch."], "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂"],
+  ["bio", "Respiration", "Cells release energy from glucose. Aerobic respiration uses oxygen and happens mostly in the mitochondria; anaerobic respiration doesn’t need oxygen but releases much less energy.", ["Aerobic respiration releases far more energy per glucose than anaerobic.", "In muscles, anaerobic respiration makes lactic acid.", "In yeast, it makes ethanol and CO₂ (fermentation)."], "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O"],
+  ["bio", "DNA and genes", "DNA is a double helix of two strands joined by base pairs: adenine with thymine, cytosine with guanine. A gene is a section of DNA that codes for a protein.", ["Each group of three bases codes for one amino acid.", "Humans have 23 pairs of chromosomes.", "A mutation is a change in the base sequence."], "A–T · C–G"],
+  ["bio", "Mitosis and meiosis", "Mitosis makes two genetically identical cells for growth and repair. Meiosis makes four genetically different gametes (sex cells), each with half the chromosomes.", ["Mitosis: 1 division, 2 diploid cells.", "Meiosis: 2 divisions, 4 haploid cells.", "Fertilisation restores the full chromosome number."]],
+  ["bio", "Natural selection", "Individuals vary. Those with traits better suited to their environment are more likely to survive and reproduce, so those traits become more common over generations.", ["Proposed by Charles Darwin and Alfred Russel Wallace.", "Antibiotic-resistant bacteria are evolution you can watch.", "Variation comes from mutations and sexual reproduction."]],
+  ["bio", "Enzymes", "Enzymes are proteins that speed up reactions without being used up. Each has an active site shaped to fit one substrate, the lock-and-key model.", ["High temperatures and extreme pH denature enzymes.", "Amylase breaks starch into sugars; protease breaks proteins; lipase breaks fats.", "Each enzyme has an optimum temperature and pH."]],
+  ["bio", "Food chains", "Energy flows from producers (plants) to primary, secondary and tertiary consumers. Only around 10% of the energy passes on to each level.", ["Energy is lost as heat, movement and waste.", "That’s why food chains rarely have more than 4–5 links.", "Decomposers recycle nutrients back into the soil."]],
+
+  ["chem", "Atomic structure", "An atom has a tiny nucleus of protons and neutrons, surrounded by electrons in shells. The number of protons (the atomic number) decides which element it is.", ["Proton: charge +1, mass 1. Neutron: charge 0, mass 1. Electron: charge −1, almost no mass.", "Isotopes have the same protons but different numbers of neutrons.", "Atoms are neutral: protons = electrons."]],
+  ["chem", "The periodic table", "Elements are arranged by atomic number. Columns (groups) share the same number of outer electrons, so they react in similar ways; rows are periods.", ["Group 1: alkali metals, more reactive going down.", "Group 7: halogens, less reactive going down.", "Group 0: noble gases, full outer shells and unreactive."]],
+  ["chem", "Bonding", "Ionic bonds form when electrons transfer from a metal to a non-metal. Covalent bonds form when non-metals share pairs of electrons. Metallic bonds are a lattice of ions in a sea of electrons.", ["Ionic compounds have high melting points and conduct when molten or dissolved.", "Simple covalent molecules have low melting points.", "Delocalised electrons let metals conduct electricity."]],
+  ["chem", "The pH scale", "pH measures how acidic or alkaline a solution is, usually from 0 to 14. Pure water is neutral at 7, and each step down is ten times more acidic.", ["Acids release H⁺ ions; alkalis release OH⁻ ions.", "Acid + alkali → salt + water (neutralisation).", "Universal indicator turns red in acid, green at 7, purple in alkali."], "pH = −log₁₀[H⁺]"],
+  ["chem", "Rates of reaction", "Reactions go faster when particles collide more often and with more energy. Temperature, concentration, surface area and catalysts all raise the rate.", ["Collision theory: particles must collide with at least the activation energy.", "A catalyst lowers the activation energy and isn’t used up.", "Powder reacts faster than lumps: more surface area."]],
+  ["chem", "Conservation of mass", "In a chemical reaction atoms are rearranged, never created or destroyed, so the total mass of the products equals the total mass of the reactants.", ["Balance equations so each side has the same number of each atom.", "If a gas escapes, an open container seems to lose mass.", "Moles link mass to number of particles."], "2H₂ + O₂ → 2H₂O"],
+  ["chem", "Moles", "A mole is 6.022 140 76 × 10²³ particles, the Avogadro constant. The mass of one mole of a substance in grams equals its relative formula mass.", ["Moles = mass ÷ Mᵣ.", "One mole of any gas takes up about 24 dm³ at room temperature and pressure.", "Concentration (mol/dm³) = moles ÷ volume."], "n = m ÷ Mᵣ"],
+  ["chem", "Ideal gas law", "Links the pressure, volume and temperature of a gas. Heat a sealed container and the pressure rises; squeeze a gas and its pressure rises.", ["Temperature must be in kelvin: K = °C + 273.15.", "R = 8.314 J mol⁻¹ K⁻¹.", "Real gases behave most ideally at high temperature and low pressure."], "PV = nRT"],
+
+  ["phys", "Newton’s laws", "1: an object stays at rest or moves at constant velocity unless a resultant force acts. 2: force equals mass times acceleration. 3: every action has an equal and opposite reaction.", ["Weight = mass × gravitational field strength (9.8 N/kg on Earth).", "Inertia is the tendency to keep doing what you’re doing.", "Third-law pairs act on different objects."], "F = ma"],
+  ["phys", "Speed and acceleration", "Speed is distance over time. Velocity is speed in a given direction. Acceleration is the rate of change of velocity.", ["On a distance–time graph, the gradient is speed.", "On a velocity–time graph, the gradient is acceleration and the area is distance.", "Free fall near Earth: about 9.8 m/s²."], "v = d ÷ t   a = Δv ÷ t"],
+  ["phys", "Energy", "Energy is never created or destroyed, only transferred between stores: kinetic, gravitational potential, elastic, thermal, chemical and nuclear.", ["Kinetic energy = ½mv².", "Gravitational PE = mgh.", "Efficiency = useful output ÷ total input."], "Eₖ = ½mv²   Eₚ = mgh"],
+  ["phys", "Electricity", "Current is the flow of charge. Voltage (potential difference) pushes it, and resistance opposes it. In series components share the voltage; in parallel they share the current.", ["Power = current × voltage.", "Resistance of a filament lamp rises as it heats up.", "UK mains electricity is 230 V at 50 Hz."], "V = IR   P = IV"],
+  ["phys", "Waves", "Waves transfer energy without transferring matter. Transverse waves (light, water) oscillate at right angles to their direction; longitudinal waves (sound) oscillate along it.", ["Wave speed = frequency × wavelength.", "Sound needs a medium; light can travel through a vacuum.", "Sound travels at about 343 m/s in air at 20 °C."], "v = fλ"],
+  ["phys", "The electromagnetic spectrum", "Radio, microwaves, infrared, visible light, ultraviolet, X-rays and gamma rays are all electromagnetic waves, travelling at the speed of light in a vacuum.", ["Going from radio to gamma, wavelength falls and frequency and energy rise.", "Visible light runs from roughly 380 nm (violet) to 700 nm (red).", "UV, X-rays and gamma are ionising and can damage cells."]],
+  ["phys", "Density", "Density is mass per unit volume. An object floats in a liquid if its average density is lower than the liquid’s.", ["Water is about 1000 kg/m³ (1 g/cm³).", "Ice is less dense than water, which is why it floats.", "Measure irregular volumes by displacement."], "ρ = m ÷ V"],
+  ["phys", "Mass–energy", "Mass and energy are equivalent. A tiny amount of mass holds an enormous amount of energy, because c² is so large. It powers the Sun and nuclear reactors.", ["Fission splits heavy nuclei like uranium-235.", "Fusion joins light nuclei like hydrogen.", "1 kg of mass is equivalent to about 9 × 10¹⁶ J."], "E = mc²"],
+
+  ["body", "The heart", "The heart is a double pump. The right side pumps blood to the lungs to pick up oxygen; the left side pumps it to the rest of the body.", ["Four chambers: two atria on top, two ventricles below.", "Valves stop blood flowing backwards.", "The left ventricle has the thickest wall: it pumps the furthest."]],
+  ["body", "Blood vessels", "Arteries carry blood away from the heart at high pressure. Veins bring it back at low pressure. Capillaries are one cell thick, so substances can diffuse in and out.", ["Arteries have thick, elastic, muscular walls.", "Veins have valves and a wide lumen.", "Red cells carry oxygen using haemoglobin."]],
+  ["body", "Breathing and gas exchange", "Air passes down the trachea and bronchi into millions of alveoli, tiny air sacs where oxygen diffuses into the blood and carbon dioxide diffuses out.", ["Alveoli have a huge surface area and thin walls.", "The diaphragm contracts and flattens to breathe in.", "Breathing is not the same as respiration."]],
+  ["body", "Digestion", "Food is broken down mechanically (chewing, churning) and chemically (enzymes) into small molecules that can be absorbed into the blood.", ["The stomach uses acid and protease.", "Bile from the liver emulsifies fats.", "The small intestine absorbs nutrients through villi."]],
+  ["body", "The nervous system", "Receptors detect a stimulus, sensory neurones carry the signal to the brain or spinal cord, and motor neurones carry a response to effectors (muscles or glands).", ["Reflexes are fast and automatic, skipping the brain.", "Synapses pass signals between neurones using chemicals.", "Signals travel along neurones as electrical impulses."]],
+  ["body", "Immunity", "White blood cells defend the body. Phagocytes engulf pathogens; lymphocytes make antibodies that lock onto specific antigens.", ["Vaccines train the immune system using a harmless form of a pathogen.", "Memory cells give a faster response next time.", "Antibiotics kill bacteria but not viruses."]],
+
+  ["earth", "Earth’s structure", "Earth has a thin rocky crust, a hot mantle, a liquid outer core and a solid inner core. The core is mostly iron and nickel.", ["The crust and upper mantle form the lithosphere.", "Earth is about 4.5 billion years old.", "The inner core is solid because of the enormous pressure."]],
+  ["earth", "Plate tectonics", "The lithosphere is broken into plates that move a few centimetres a year, driven by convection in the mantle. Most earthquakes and volcanoes happen at plate boundaries.", ["Constructive boundaries: plates move apart (Mid-Atlantic Ridge).", "Destructive boundaries: one plate sinks under another.", "Conservative boundaries: plates slide past (San Andreas Fault)."]],
+  ["earth", "The rock cycle", "Igneous rock forms from cooled magma, sedimentary rock from layers of compacted sediment, and metamorphic rock from heat and pressure changing existing rock.", ["Granite and basalt are igneous.", "Limestone and sandstone are sedimentary; fossils are found in them.", "Marble is metamorphosed limestone."]],
+  ["earth", "The water cycle", "Water evaporates from oceans, condenses into clouds, falls as precipitation and returns to the sea through rivers and groundwater.", ["Powered by energy from the Sun.", "Plants add water vapour through transpiration.", "About 97% of Earth’s water is salty seawater."]],
+  ["earth", "The atmosphere", "Dry air is about 78% nitrogen, 21% oxygen and nearly 1% argon, with a small but important amount of carbon dioxide.", ["Layers: troposphere, stratosphere, mesosphere, thermosphere.", "The ozone layer in the stratosphere absorbs UV.", "Weather happens in the troposphere."]],
+  ["earth", "The greenhouse effect", "Greenhouse gases like CO₂, methane and water vapour absorb infrared radiation from Earth’s surface and re-emit it, keeping the planet warmer than it would otherwise be.", ["Without it, Earth would be far too cold for most life.", "Burning fossil fuels has raised CO₂ levels since the industrial revolution.", "More greenhouse gas means more warming: climate change."]],
+
+  ["space", "The Solar System", "Eight planets orbit the Sun: Mercury, Venus, Earth and Mars (rocky), then Jupiter, Saturn, Uranus and Neptune (giants).", ["Jupiter is the largest planet.", "Venus is the hottest, because of its thick CO₂ atmosphere.", "Pluto was reclassified as a dwarf planet in 2006."]],
+  ["space", "Seasons", "Earth’s axis is tilted about 23.4°. As we orbit the Sun, each hemisphere takes turns leaning towards it, which brings summer, not being closer to the Sun.", ["Summer: the Sun is higher, days are longer, rays are more direct.", "Earth is actually closest to the Sun in early January.", "The equator has little seasonal change."]],
+  ["space", "Moon phases", "The Moon doesn’t make light; we see the half lit by the Sun. As it orbits Earth (about every 29.5 days from new moon to new moon), we see different amounts of that lit half.", ["New moon → waxing crescent → first quarter → full moon, then waning.", "The same side of the Moon always faces Earth.", "Tides are mainly caused by the Moon’s gravity."]],
+  ["space", "Life cycle of stars", "Stars form from clouds of gas and dust, then fuse hydrogen into helium. What happens next depends on their mass.", ["Sun-like stars: red giant → white dwarf.", "Massive stars: red supergiant → supernova → neutron star or black hole.", "Elements heavier than iron are made in events like supernovae and neutron star mergers."]],
+  ["space", "The speed of light", "Light in a vacuum travels at exactly 299,792,458 metres per second. Sunlight takes about 8 minutes and 20 seconds to reach Earth.", ["A light-year is the distance light travels in a year: about 9.46 trillion km.", "Looking at distant stars means looking back in time.", "Nothing with mass can reach the speed of light."], "c = 299,792,458 m/s"],
+  ["space", "Why the sky is blue", "Air molecules scatter short (blue) wavelengths of sunlight much more than long (red) ones. That’s Rayleigh scattering, and it’s also why sunsets look red.", ["At sunset, light passes through more air, so more blue is scattered away.", "On the Moon, with no atmosphere, the sky is black.", "Scattering strength goes as 1/λ⁴."]],
+  ["space", "Gravity and orbits", "Every mass attracts every other mass. Gravity provides the centripetal force that keeps planets around the Sun and satellites around Earth.", ["Gravity weakens with the square of distance.", "Astronauts on the ISS float because they are in free fall.", "Higher orbits are slower."], "F = Gm₁m₂ ÷ r²"]
+];
+const FACTS = [
+  "A teaspoon of neutron star would weigh billions of tonnes on Earth, because its matter is packed so tightly.",
+  "Your body has more bacterial cells than you might think: roughly as many as human cells.",
+  "Light from the Sun takes about 8 minutes 20 seconds to reach us, so you always see the Sun as it was in the past.",
+  "Water expands when it freezes, which is why ice floats and pipes can burst in winter.",
+  "If you uncoiled the DNA from one human cell, it would be about 2 metres long.",
+  "Venus spins so slowly that a day there is longer than its year.",
+  "Bananas are slightly radioactive, because they contain potassium-40.",
+  "Sound travels about four times faster in water than in air."
+];
+// [question, [options], index of correct answer, explanation]
+const QUIZ = [
+  ["Which organelle is the site of aerobic respiration?", ["Nucleus", "Mitochondria", "Ribosome", "Cell wall"], 1, "Mitochondria release energy from glucose."],
+  ["What is the chemical symbol for sodium?", ["S", "So", "Na", "Sd"], 2, "Na comes from its Latin name, natrium."],
+  ["A solution with pH 3 is…", ["Strongly alkaline", "Neutral", "Acidic", "Weakly alkaline"], 2, "Below 7 is acidic."],
+  ["Which equation links force, mass and acceleration?", ["F = ma", "V = IR", "E = mc²", "P = IV"], 0, "Newton’s second law."],
+  ["Which planet is the largest in the Solar System?", ["Saturn", "Earth", "Neptune", "Jupiter"], 3, "Jupiter is more than twice as massive as all the other planets combined."],
+  ["Which gas makes up most of Earth’s atmosphere?", ["Oxygen", "Nitrogen", "Carbon dioxide", "Argon"], 1, "About 78% nitrogen."],
+  ["Which blood vessels carry blood away from the heart?", ["Veins", "Capillaries", "Arteries", "Valves"], 2, "Arteries carry blood away at high pressure."],
+  ["Which type of rock forms from cooled magma?", ["Igneous", "Sedimentary", "Metamorphic", "Fossil"], 0, "Like granite and basalt."],
+  ["What does a catalyst do?", ["Gets used up in the reaction", "Raises activation energy", "Lowers activation energy", "Stops the reaction"], 2, "It speeds reactions up without being used up."],
+  ["Which wave can travel through a vacuum?", ["Sound", "Light", "Water waves", "Seismic waves"], 1, "Electromagnetic waves don’t need a medium."],
+  ["Adenine pairs with…", ["Cytosine", "Guanine", "Thymine", "Uracil in DNA"], 2, "A–T and C–G."],
+  ["What causes the seasons?", ["Distance from the Sun", "Earth’s tilted axis", "The Moon", "Solar flares"], 1, "Earth is tilted about 23.4°."]
+];
+const GLOSSARY = [
+  ["Acceleration", "The rate of change of velocity, in m/s²."],
+  ["Activation energy", "The minimum energy particles need to react when they collide."],
+  ["Alkali", "A base that dissolves in water, giving a pH above 7."],
+  ["Allele", "A different version of the same gene."],
+  ["Atom", "The smallest particle of an element, made of protons, neutrons and electrons."],
+  ["Catalyst", "A substance that speeds up a reaction without being used up."],
+  ["Chromosome", "A long, coiled molecule of DNA carrying many genes."],
+  ["Compound", "Two or more elements chemically bonded together."],
+  ["Current", "The rate of flow of electric charge, measured in amperes (A)."],
+  ["Diffusion", "The spreading of particles from high to low concentration."],
+  ["Ecosystem", "All the living things in an area and their non-living environment."],
+  ["Electron", "A tiny negatively charged particle found in shells around the nucleus."],
+  ["Element", "A substance made of only one type of atom."],
+  ["Endothermic", "A reaction that takes in energy from the surroundings."],
+  ["Enzyme", "A biological catalyst, made of protein."],
+  ["Exothermic", "A reaction that gives out energy to the surroundings."],
+  ["Frequency", "The number of waves passing a point each second, in hertz (Hz)."],
+  ["Gene", "A section of DNA that codes for a protein."],
+  ["Homeostasis", "Keeping conditions inside the body constant."],
+  ["Ion", "An atom or molecule that has gained or lost electrons, so it has a charge."],
+  ["Isotope", "Atoms of the same element with different numbers of neutrons."],
+  ["Kinetic energy", "Energy an object has because it’s moving."],
+  ["Mole", "6.022 × 10²³ particles of a substance."],
+  ["Momentum", "Mass × velocity, in kg m/s."],
+  ["Neutron", "A neutral particle in the nucleus."],
+  ["Osmosis", "Diffusion of water across a partially permeable membrane."],
+  ["Photon", "A packet of electromagnetic energy."],
+  ["Proton", "A positively charged particle in the nucleus."],
+  ["Resistance", "How much a component opposes current, in ohms (Ω)."],
+  ["Velocity", "Speed in a given direction."],
+  ["Voltage", "The potential difference that pushes current around a circuit, in volts (V)."],
+  ["Wavelength", "The distance from one point on a wave to the same point on the next."]
+];
+// per note: [exam tip, common mistake, exam-style question, marks, [mark scheme points]]
+const EXTRA = {
+  "Cells": ["Learn what each part does, not just its name: most marks are for the function.", "Writing that plant cells have no mitochondria. They do: plants respire all the time too.", "Name two structures found in plant cells but not in animal cells, and give the function of each.", 4, ["Cell wall (1): strengthens and supports the cell (1).", "Chloroplast (1): absorbs light for photosynthesis (1).", "Permanent vacuole (1): filled with cell sap, keeps the cell rigid (1).", "Any two structures, each with its matching function."]],
+  "Photosynthesis": ["On a limiting-factor graph, the factor on the x-axis is limiting where the line rises; where it levels off, something else is.", "Thinking plants photosynthesise instead of respiring. They do both; respiration never stops.", "A student moves a lamp further from some pondweed and counts fewer bubbles. Explain why.", 3, ["Light intensity decreases (1).", "Light is the limiting factor (1).", "Less photosynthesis, so less oxygen is given off (1)."]],
+  "Respiration": ["Write that respiration releases energy. ‘Produces energy’ or ‘makes energy’ loses the mark.", "Mixing up respiration (a chemical reaction in cells) with breathing (moving air in and out).", "Compare aerobic and anaerobic respiration in human muscle.", 4, ["Aerobic needs oxygen; anaerobic doesn’t (1).", "Aerobic makes carbon dioxide and water (1).", "Anaerobic makes lactic acid (1).", "Aerobic releases much more energy per glucose (1)."]],
+  "DNA and genes": ["DNA is a polymer of nucleotides, each with a sugar, a phosphate and a base.", "Mixing up gene (a section of DNA), allele (a version of a gene) and chromosome (a long coil of DNA).", "One DNA strand reads ATG CCA. Write the base sequence of the complementary strand.", 2, ["TAC GGT (2).", "One mark if at least four bases are correct."]],
+  "Mitosis and meiosis": ["Diploid means two sets of chromosomes (46 in human body cells); haploid means one set (23).", "Saying meiosis makes identical cells. It makes four genetically different ones.", "Explain why gametes are made by meiosis and not by mitosis.", 2, ["Gametes need half the number of chromosomes (haploid) (1).", "So fertilisation restores the full number (1)."]],
+  "Natural selection": ["Use the chain: variation, selection pressure, survival, reproduction, alleles passed on, over many generations.", "Saying an individual ‘adapts’ to survive. Individuals don’t evolve; populations do.", "Explain how a population of bacteria can become resistant to an antibiotic.", 4, ["A mutation makes some bacteria resistant (1).", "The antibiotic kills the bacteria that aren’t resistant (1).", "Resistant bacteria survive and reproduce (1).", "They pass on the resistance gene, so the population becomes resistant (1)."]],
+  "Enzymes": ["Denatured means the active site has changed shape, so the substrate no longer fits.", "Saying enzymes are ‘killed’ by heat. They aren’t alive; they denature.", "Explain why the rate of an enzyme-controlled reaction falls above the optimum temperature.", 3, ["Bonds holding the enzyme’s shape break (1).", "The active site changes shape (1).", "The substrate no longer fits, so fewer enzyme–substrate complexes form (1)."]],
+  "Food chains": ["Arrows show the direction energy flows: from the organism eaten to the one that eats it.", "Drawing the arrows from predator to prey.", "Grass stores 10 000 kJ and the rabbits that eat it store 1 000 kJ. Calculate the efficiency of the transfer.", 2, ["1 000 ÷ 10 000 × 100 (1).", "= 10% (1)."]],
+
+  "Atomic structure": ["Neutrons = mass number − atomic number.", "Saying isotopes have different numbers of protons. Then they’d be different elements.", "Chlorine-37 has atomic number 17. How many protons, neutrons and electrons are in one atom?", 3, ["17 protons (1).", "20 neutrons (1).", "17 electrons (1)."]],
+  "The periodic table": ["Explain reactivity trends with distance from the nucleus and shielding, not just ‘it’s further down’.", "Saying the halogens get more reactive going down the group. They get less reactive.", "Explain why potassium is more reactive than sodium.", 3, ["Potassium’s outer electron is further from the nucleus (more shells) (1).", "More shielding, so weaker attraction to the nucleus (1).", "The outer electron is lost more easily (1)."]],
+  "Bonding": ["Ionic compounds conduct only when the ions are free to move: molten or dissolved, never as a solid.", "Saying simple covalent substances melt easily because covalent bonds are weak. It’s the forces between molecules that are weak.", "Explain why sodium chloride has a high melting point.", 3, ["It has a giant ionic lattice (1).", "Strong electrostatic forces between oppositely charged ions (1).", "A lot of energy is needed to overcome them (1)."]],
+  "The pH scale": ["One pH unit is a tenfold change in H⁺ concentration.", "Thinking pH 2 is twice as acidic as pH 4. It has 100 times the H⁺ concentration.", "Name the salt made when hydrochloric acid reacts with sodium hydroxide, and write the word equation.", 2, ["Sodium chloride (1).", "Hydrochloric acid + sodium hydroxide → sodium chloride + water (1)."]],
+  "Rates of reaction": ["Say ‘more frequent collisions’, not just ‘more collisions’: rate is about collisions per second.", "Saying a catalyst gives the particles more energy. It gives an alternative route with a lower activation energy.", "Explain why raising the temperature increases the rate of a reaction.", 3, ["Particles have more kinetic energy and move faster (1).", "They collide more frequently (1).", "More collisions have at least the activation energy (1)."]],
+  "Conservation of mass": ["Count each type of atom on both sides before and after balancing.", "Changing the small numbers (H₂O to H₂O₂) to balance. Only change the big numbers in front.", "Balance the equation: Mg + O₂ → MgO", 1, ["2Mg + O₂ → 2MgO (1)."]],
+  "Moles": ["Write the units at every step: it shows your method and earns marks even if the final answer slips.", "Using 16 for oxygen gas. O₂ has Mᵣ 32.", "Calculate the number of moles in 22 g of carbon dioxide (Mᵣ = 44).", 2, ["22 ÷ 44 (1).", "= 0.5 mol (1)."]],
+  "Ideal gas law": ["Convert first: volume in m³ (1 dm³ = 0.001 m³), pressure in Pa, temperature in K.", "Putting the temperature in °C.", "A sealed, rigid container of gas is heated from 300 K to 600 K. What happens to the pressure? Explain.", 2, ["The pressure doubles (1).", "At constant volume and amount, pressure is proportional to kelvin temperature (1)."]],
+
+  "Newton’s laws": ["A resultant force of zero means constant velocity, and that includes standing still.", "Thinking a moving object needs a resultant force to keep it moving.", "A 1200 kg car accelerates at 2.5 m/s². Calculate the resultant force on it.", 2, ["F = 1200 × 2.5 (1).", "= 3000 N (1)."]],
+  "Speed and acceleration": ["To turn km/h into m/s, divide by 3.6.", "Mixing up the gradient and the area on a velocity–time graph.", "A cyclist speeds up from 2 m/s to 8 m/s in 4 s. Calculate the acceleration.", 2, ["a = (8 − 2) ÷ 4 (1).", "= 1.5 m/s² (1)."]],
+  "Energy": ["In Eₖ = ½mv², square the speed before you multiply.", "Saying energy is ‘used up’ or ‘lost’. It’s transferred, often to the thermal store of the surroundings.", "A 2 kg ball is lifted 5 m. Calculate the gravitational potential energy it gains (g = 9.8 N/kg).", 2, ["Eₚ = 2 × 9.8 × 5 (1).", "= 98 J (1)."]],
+  "Electricity": ["Ammeters go in series; voltmeters go in parallel, across the component.", "Thinking current gets used up as it goes round a circuit. It’s the same all the way round a series loop.", "A 12 V supply drives a current of 0.5 A through a resistor. Calculate its resistance and the power.", 4, ["R = 12 ÷ 0.5 (1) = 24 Ω (1).", "P = 0.5 × 12 (1) = 6 W (1)."]],
+  "Waves": ["Amplitude is measured from the rest position to a peak, not from peak to trough.", "Saying the water travels along with a water wave. Only the energy moves on.", "A wave has a frequency of 50 Hz and a wavelength of 0.4 m. Calculate its speed.", 2, ["v = 50 × 0.4 (1).", "= 20 m/s (1)."]],
+  "The electromagnetic spectrum": ["Learn the order with a mnemonic, e.g. Raging Martians Invaded Venus Using X-ray Guns.", "Saying the different EM waves travel at different speeds in a vacuum. They all travel at c.", "Give one use and one danger of ultraviolet radiation.", 2, ["Use: e.g. fluorescent lamps, security marking, sterilising water (1).", "Danger: e.g. sunburn, skin cancer, eye damage (1)."]],
+  "Density": ["1 g/cm³ = 1000 kg/m³.", "Mixing grams and kilograms, or cm³ and m³, in the same calculation.", "A stone has a mass of 0.27 kg and a volume of 0.0001 m³. Calculate its density.", 2, ["ρ = 0.27 ÷ 0.0001 (1).", "= 2700 kg/m³ (1)."]],
+  "Mass–energy": ["Mass in kg, c in m/s, and give the answer in standard form.", "Mixing up fission (splitting) and fusion (joining).", "Calculate the energy equivalent of 0.002 kg of mass (c = 3.0 × 10⁸ m/s).", 2, ["E = 0.002 × (3.0 × 10⁸)² (1).", "= 1.8 × 10¹⁴ J (1)."]],
+
+  "The heart": ["Blood’s route: vena cava → right atrium → right ventricle → pulmonary artery → lungs → pulmonary vein → left atrium → left ventricle → aorta.", "Mixing up left and right on a diagram. It’s drawn as if you’re facing the person, so their left is on your right.", "Explain why the wall of the left ventricle is thicker than the wall of the right ventricle.", 2, ["The left ventricle pumps blood round the whole body (1).", "So it needs a higher pressure, from more muscle (1)."]],
+  "Blood vessels": ["Arteries carry blood Away from the heart: both start with A.", "Saying all arteries carry oxygenated blood. The pulmonary artery doesn’t.", "Explain how capillaries are adapted for exchanging substances with cells.", 2, ["Walls one cell thick, so a short diffusion distance (1).", "A large network close to every cell, giving a large surface area (1)."]],
+  "Breathing and gas exchange": ["The alveoli: large surface area, thin walls, good blood supply, moist lining.", "Calling breathing ‘respiration’.", "Give three ways the alveoli are adapted for gas exchange.", 3, ["Large surface area (1).", "Thin walls, so a short diffusion distance (1).", "Good blood supply keeps the concentration gradient steep (1).", "Also accept: moist lining."]],
+  "Digestion": ["Learn each enzyme with its substrate, its products and where it’s made.", "Calling bile an enzyme. It emulsifies fat, but it isn’t an enzyme.", "Explain how bile helps the digestion of fats.", 2, ["It emulsifies fat into small droplets (1).", "This gives lipase a larger surface area to work on (1).", "Also accept: it neutralises stomach acid, giving lipase a better pH."]],
+  "The nervous system": ["The reflex arc in order: stimulus → receptor → sensory neurone → relay neurone → motor neurone → effector → response.", "Saying reflexes go through the brain to be decided on.", "Explain why a reflex response is faster than a conscious one.", 2, ["It doesn’t involve the conscious part of the brain (1).", "The pathway is shorter, with fewer synapses, through a relay neurone in the spinal cord (1)."]],
+  "Immunity": ["Antibodies are specific: each one fits the shape of one antigen.", "Saying antibiotics cure colds or flu. They’re viruses; antibiotics only work on bacteria.", "Explain how a vaccine stops someone getting ill from a disease.", 4, ["The vaccine contains a dead or inactive form of the pathogen, with its antigens (1).", "Lymphocytes make antibodies against it (1).", "Memory cells are made (1).", "If the real pathogen gets in, antibodies are made quickly and in large numbers, before you fall ill (1)."]],
+
+  "Earth’s structure": ["Only the outer core is liquid. Everything else is solid, though the mantle can flow very slowly.", "Saying the mantle is liquid rock.", "Name the two main elements in Earth’s core.", 1, ["Iron and nickel (1)."]],
+  "Plate tectonics": ["Give a named example for each kind of boundary.", "Saying the plates float on liquid. The mantle is solid but moves by slow convection.", "Describe what happens at a destructive plate boundary.", 3, ["The plates move towards each other (1).", "The denser oceanic plate sinks under the other (subduction) (1).", "It melts, causing volcanoes and earthquakes (1)."]],
+  "The rock cycle": ["Crystal size tells you how fast the rock cooled: big crystals mean slow cooling underground.", "Saying fossils are found in igneous rock. The heat would destroy them.", "Explain why granite has larger crystals than basalt.", 2, ["Granite cooled slowly underground (1).", "So the crystals had longer to grow (1)."]],
+  "The water cycle": ["Use the key words: evaporation, condensation, precipitation, transpiration, infiltration, run-off.", "Mixing up evaporation and condensation.", "Explain how clouds form.", 2, ["Warm, moist air rises and cools (1).", "The water vapour condenses into tiny droplets (1)."]],
+  "The atmosphere": ["Quote the percentages: about 78% nitrogen, 21% oxygen.", "Saying air is mostly oxygen.", "Describe how Earth’s early atmosphere changed into the one we have now.", 3, ["The early atmosphere was mostly carbon dioxide (1).", "Algae and plants photosynthesised, adding oxygen (1).", "Carbon dioxide dissolved in the oceans and was locked up in rocks and fossil fuels (1)."]],
+  "The greenhouse effect": ["Sunlight arrives as shorter wavelengths; the warm Earth gives off longer-wavelength infrared, which greenhouse gases absorb.", "Mixing up the greenhouse effect with the hole in the ozone layer.", "Give two human activities that increase the amount of greenhouse gases in the atmosphere.", 2, ["Any two (1 each): burning fossil fuels; deforestation; cattle farming; rice paddies; landfill."]],
+
+  "The Solar System": ["Planet order: My Very Easy Method Just Speeds Up Naming.", "Saying Mercury is the hottest planet because it’s closest to the Sun.", "Explain why Venus is hotter than Mercury.", 2, ["Venus has a thick carbon dioxide atmosphere (1).", "Its strong greenhouse effect traps heat (1)."]],
+  "Seasons": ["Explain seasons with the angle of the sunlight and the length of the day.", "Saying summer happens because Earth is closer to the Sun.", "Explain why it is warmer in the UK in June than in December.", 3, ["The northern hemisphere is tilted towards the Sun (1).", "The Sun is higher, so its energy is spread over a smaller area (1).", "Days are longer (1)."]],
+  "Moon phases": ["Waxing means the lit part is growing; waning means it’s shrinking.", "Saying the phases are Earth’s shadow. That’s a lunar eclipse.", "Explain why we always see the same side of the Moon.", 2, ["The Moon spins once on its axis in the time it takes to orbit Earth once (1).", "So the same face always points towards us (tidal locking) (1)."]],
+  "Life cycle of stars": ["Learn both life cycles as flow charts and compare them.", "Saying the Sun will become a black hole. It’s nowhere near massive enough.", "Describe what happens to a star much more massive than the Sun after its main-sequence stage.", 3, ["It becomes a red supergiant (1).", "It explodes as a supernova (1).", "It leaves a neutron star or a black hole (1)."]],
+  "The speed of light": ["distance = speed × time, with the time in seconds.", "Treating a light-year as a time. It’s a distance.", "Light from the Sun takes 500 s to reach Earth. Calculate the distance (c = 3.0 × 10⁸ m/s).", 2, ["d = 3.0 × 10⁸ × 500 (1).", "= 1.5 × 10¹¹ m (1)."]],
+  "Why the sky is blue": ["Shorter wavelengths are scattered far more strongly: halve the wavelength and the scattering goes up 16 times.", "Saying the sky is blue because it reflects the sea.", "Explain why the sky looks red at sunset.", 2, ["Sunlight passes through much more atmosphere (1).", "More blue light is scattered out of the beam, leaving red and orange (1)."]],
+  "Gravity and orbits": ["Inverse square: double the distance and the force falls to a quarter.", "Saying there’s no gravity on the ISS. It’s about 90% as strong as on the ground.", "Two masses are moved twice as far apart. What happens to the gravitational force between them?", 1, ["It falls to a quarter (1)."]]
+};
+// more quiz questions: [question, [options], correct, why, subject]
+const QUIZ_MORE = [
+  ["What is the main job of the ribosomes?", ["Making proteins", "Storing DNA", "Releasing energy", "Controlling what enters the cell"], 0, "Ribosomes join amino acids into proteins.", "bio"],
+  ["What happens to an enzyme at a very high temperature?", ["It speeds up for good", "It is denatured", "It is used up", "It turns into glucose"], 1, "The active site changes shape and the substrate no longer fits.", "bio"],
+  ["Roughly what share of energy passes from one trophic level to the next?", ["1%", "10%", "50%", "90%"], 1, "Most is lost as heat, movement and waste.", "bio"],
+  ["Meiosis produces…", ["Two identical cells", "Four identical cells", "Four genetically different cells", "One large cell"], 2, "Two divisions give four haploid gametes.", "bio"],
+  ["What is the relative formula mass of water, H₂O? (H = 1, O = 16)", ["17", "18", "32", "34"], 1, "2 × 1 + 16 = 18.", "chem"],
+  ["Which group contains the noble gases?", ["Group 1", "Group 2", "Group 7", "Group 0"], 3, "Full outer shells make them unreactive.", "chem"],
+  ["Which change would NOT increase the rate of a reaction?", ["Raising the temperature", "Using larger lumps", "Adding a catalyst", "Raising the concentration"], 1, "Larger lumps have less surface area, so the rate falls.", "chem"],
+  ["Acid + alkali →", ["Salt + water", "Salt + hydrogen", "Water + oxygen", "Salt + carbon dioxide"], 0, "That’s neutralisation.", "chem"],
+  ["How many neutrons are in an atom of carbon-14? (atomic number 6)", ["6", "8", "14", "20"], 1, "14 − 6 = 8.", "chem"],
+  ["A resistor has 6 V across it and 2 A through it. Its resistance is…", ["3 Ω", "4 Ω", "8 Ω", "12 Ω"], 0, "R = V ÷ I = 6 ÷ 2.", "phys"],
+  ["On a velocity–time graph, the area under the line gives…", ["Acceleration", "Distance travelled", "Speed", "Force"], 1, "Area = velocity × time = distance.", "phys"],
+  ["Sound cannot travel through…", ["Water", "Steel", "Air", "A vacuum"], 3, "Sound needs particles to pass the vibrations on.", "phys"],
+  ["Which EM wave has the highest frequency?", ["Radio", "Visible light", "X-rays", "Gamma rays"], 3, "Gamma rays have the shortest wavelength and highest frequency.", "phys"],
+  ["Which chamber pumps blood to the whole body?", ["Right atrium", "Left atrium", "Right ventricle", "Left ventricle"], 3, "That’s why it has the thickest wall.", "body"],
+  ["Where are most digested nutrients absorbed?", ["Stomach", "Small intestine", "Large intestine", "Liver"], 1, "Villi give it a huge surface area.", "body"],
+  ["Antibiotics work against…", ["Viruses", "Bacteria", "All pathogens", "Allergies"], 1, "They don’t affect viruses.", "body"],
+  ["Which part of Earth is liquid?", ["Crust", "Mantle", "Outer core", "Inner core"], 2, "The inner core is solid because of the pressure.", "earth"],
+  ["Marble is a…", ["Igneous rock", "Sedimentary rock", "Metamorphic rock", "Mineral fuel"], 2, "It forms when limestone is changed by heat and pressure.", "earth"],
+  ["Which layer of the atmosphere holds the ozone layer?", ["Troposphere", "Stratosphere", "Mesosphere", "Thermosphere"], 1, "Ozone there absorbs much of the Sun’s UV.", "earth"],
+  ["What will the Sun become at the very end of its life?", ["A black hole", "A neutron star", "A white dwarf", "A supernova"], 2, "It’s not massive enough to go supernova.", "space"],
+  ["A light-year is a measure of…", ["Time", "Distance", "Speed", "Brightness"], 1, "The distance light travels in one year.", "space"],
+  ["Why is the sky blue?", ["It reflects the sea", "Blue light is scattered most by air", "Oxygen is blue", "The Sun gives out mostly blue light"], 1, "Rayleigh scattering is strongest for short wavelengths.", "space"]
+];
+const QUIZ_SUBJ = ["bio", "chem", "chem", "phys", "space", "earth", "body", "earth", "chem", "phys", "bio", "space"];
+// physical constants (SI; the first five are exact by definition since 2019)
+const CONSTANTS = [
+  ["Speed of light in vacuum", "c", "299 792 458 m s⁻¹", "exact"],
+  ["Planck constant", "h", "6.626 070 15 × 10⁻³⁴ J s", "exact"],
+  ["Elementary charge", "e", "1.602 176 634 × 10⁻¹⁹ C", "exact"],
+  ["Avogadro constant", "Nₐ", "6.022 140 76 × 10²³ mol⁻¹", "exact"],
+  ["Boltzmann constant", "k", "1.380 649 × 10⁻²³ J K⁻¹", "exact"],
+  ["Molar gas constant", "R", "8.314 462 618… J mol⁻¹ K⁻¹", "exact"],
+  ["Gravitational constant", "G", "6.674 30 × 10⁻¹¹ N m² kg⁻²", "measured"],
+  ["Standard gravity", "g", "9.806 65 m s⁻²", "defined"],
+  ["Electron mass", "mₑ", "9.109 383 7 × 10⁻³¹ kg", "measured"],
+  ["Proton mass", "mₚ", "1.672 621 92 × 10⁻²⁷ kg", "measured"]
+];
+// formula solvers: fill in all but one box
+const CALCS = [
+  { t: "Ohm’s law", eq: "V = I × R", v: [["V", "Voltage", "V"], ["I", "Current", "A"], ["R", "Resistance", "Ω"]], solve: { V: x => x.I * x.R, I: x => x.V / x.R, R: x => x.V / x.I } },
+  { t: "Newton’s second law", eq: "F = m × a", v: [["F", "Force", "N"], ["m", "Mass", "kg"], ["a", "Acceleration", "m/s²"]], solve: { F: x => x.m * x.a, m: x => x.F / x.a, a: x => x.F / x.m } },
+  { t: "Density", eq: "ρ = m ÷ V", v: [["ρ", "Density", "kg/m³"], ["m", "Mass", "kg"], ["V", "Volume", "m³"]], solve: { "ρ": x => x.m / x.V, m: x => x["ρ"] * x.V, V: x => x.m / x["ρ"] } },
+  { t: "Speed", eq: "v = d ÷ t", v: [["v", "Speed", "m/s"], ["d", "Distance", "m"], ["t", "Time", "s"]], solve: { v: x => x.d / x.t, d: x => x.v * x.t, t: x => x.d / x.v } },
+  { t: "Wave speed", eq: "v = f × λ", v: [["v", "Wave speed", "m/s"], ["f", "Frequency", "Hz"], ["λ", "Wavelength", "m"]], solve: { v: x => x.f * x["λ"], f: x => x.v / x["λ"], "λ": x => x.v / x.f } },
+  { t: "Kinetic energy", eq: "Eₖ = ½ m v²", v: [["E", "Kinetic energy", "J"], ["m", "Mass", "kg"], ["v", "Speed", "m/s"]], solve: { E: x => .5 * x.m * x.v * x.v, m: x => 2 * x.E / (x.v * x.v), v: x => Math.sqrt(2 * x.E / x.m) } }
+];
+const EL_SYM = "H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og".split(" ");
+const EL_NAME = "Hydrogen Helium Lithium Beryllium Boron Carbon Nitrogen Oxygen Fluorine Neon Sodium Magnesium Aluminium Silicon Phosphorus Sulfur Chlorine Argon Potassium Calcium Scandium Titanium Vanadium Chromium Manganese Iron Cobalt Nickel Copper Zinc Gallium Germanium Arsenic Selenium Bromine Krypton Rubidium Strontium Yttrium Zirconium Niobium Molybdenum Technetium Ruthenium Rhodium Palladium Silver Cadmium Indium Tin Antimony Tellurium Iodine Xenon Caesium Barium Lanthanum Cerium Praseodymium Neodymium Promethium Samarium Europium Gadolinium Terbium Dysprosium Holmium Erbium Thulium Ytterbium Lutetium Hafnium Tantalum Tungsten Rhenium Osmium Iridium Platinum Gold Mercury Thallium Lead Bismuth Polonium Astatine Radon Francium Radium Actinium Thorium Protactinium Uranium Neptunium Plutonium Americium Curium Berkelium Californium Einsteinium Fermium Mendelevium Nobelium Lawrencium Rutherfordium Dubnium Seaborgium Bohrium Hassium Meitnerium Darmstadtium Roentgenium Copernicium Nihonium Flerovium Moscovium Livermorium Tennessine Oganesson".split(" ");
+
+(() => {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const keep = { get(k, d) { try { const v = localStorage.getItem("sci-notes:" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+                 set(k, v) { try { localStorage.setItem("sci-notes:" + k, JSON.stringify(v)); } catch (e) {} } };
+  const subj = Object.fromEntries(SUBJECTS.map(s => [s.k, s]));
+
+  // smooth jumps without touching the URL hash (the hash belongs to the lab)
+  document.querySelectorAll("#sci [data-go]").forEach(b => b.addEventListener("click", e => {
+    e.preventDefault(); const t = $(b.dataset.go); (t || document.body).scrollIntoView({ behavior: "smooth" });
+  }));
+
+  // quiz pool: tag the original questions with their subject, then add the rest
+  QUIZ.forEach((x, i) => { x[4] = QUIZ_SUBJ[i]; }); QUIZ.push(...QUIZ_MORE);
+  const slugOf = t => t.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  let rag = keep.get("rag", {});
+  const setRag = (t, v) => { if (v) rag[t] = v; else delete rag[t]; keep.set("rag", rag); };
+
+  // stats
+  $("sStats").innerHTML = [[NOTES.length, "notes"], [SUBJECTS.length, "subjects"], [118, "elements"], [QUIZ.length, "quiz questions"]].map(([n, l]) => `<div><b>${n}</b>${l}</div>`).join("");
+
+  // facts: one per day, plus a button for more
+  let fi = Math.floor(Date.now() / 864e5) % FACTS.length;
+  const showFact = () => { $("sFact").textContent = FACTS[fi]; };
+  $("sFactNext").onclick = () => { fi = (fi + 1) % FACTS.length; showFact(); }; showFact();
+
+  // notes
+  let tab = keep.get("tab", "all"), q = "";
+  const mins = n => Math.max(1, Math.round((n[2] + " " + n[3].join(" ")).split(/\s+/).length / 120));
+  function renderTabs() {
+    $("sTabs").innerHTML = [{ k: "all", name: "All", ico: "📚" }, ...SUBJECTS].map(s => `<button role="tab" data-k="${s.k}" aria-selected="${s.k === tab}">${s.ico} ${s.name}</button>`).join("");
+    $("sTabs").querySelectorAll("button").forEach(b => b.onclick = () => { tab = b.dataset.k; keep.set("tab", tab); renderTabs(); renderNotes(); });
+  }
+  function renderNotes() {
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    const list = NOTES.filter(n => (q || tab === "all" || n[0] === tab) && words.every(w => (n[1] + " " + n[2] + " " + n[3].join(" ") + " " + subj[n[0]].name).toLowerCase().includes(w)));
+    $("sNoteCount").textContent = q ? `${list.length} found` : `${list.length} notes`;
+    $("sEmpty").hidden = list.length > 0;
+    const RAGN = { r: "Red", a: "Amber", g: "Green" };
+    $("sCards").innerHTML = list.map(n => { const i = NOTES.indexOf(n), r = rag[n[1]];
+      return `<article class="s-card note"><div class="meta"><span>${subj[n[0]].ico} ${subj[n[0]].name}</span><span class="rag ${r ? "rag-" + r : ""}">${r ? `<i></i>${RAGN[r]}` : `${mins(n)} min read`}</span></div>
+      <h3><button type="button" data-n="${i}">${esc(n[1])}</button></h3><p>${esc(n[2])}</p>${n[4] ? `<span class="eq">${esc(n[4])}</span>` : ""}
+      <button class="s-open" type="button" data-n="${i}">Read the full note →</button></article>`; }).join("");
+    $("sCards").querySelectorAll("[data-n]").forEach(b => b.onclick = () => openNote(+b.dataset.n));
+  }
+  $("sSearch").addEventListener("input", e => { q = e.target.value.trim(); renderNotes(); });
+  $("sSearch").addEventListener("keydown", e => { if (e.key === "Enter") $("notes").scrollIntoView({ behavior: "smooth" }); });
+  renderTabs(); renderNotes();
+
+  // the full note
+  const linked = n => { const txt = (n[1] + " " + n[2] + " " + n[3].join(" ")).toLowerCase();
+    return GLOSSARY.filter(([t]) => new RegExp("\\b" + t.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "s?\\b").test(txt)).slice(0, 8); };
+  let reading = -1, lastFocus = null;
+  function openNote(i, keepFocus) {
+    const n = NOTES[i], x = EXTRA[n[1]], s = subj[n[0]], same = NOTES.filter(m => m[0] === n[0]), at = same.indexOf(n);
+    const prev = same[at - 1], next = same[at + 1], terms = linked(n), r = rag[n[1]];
+    if (reading < 0 && !keepFocus) lastFocus = document.activeElement;
+    reading = i; keep.set("last", n[1]);
+    $("sReadA").innerHTML = `<button class="x" type="button" aria-label="Close">×</button>
+      <div class="crumb">${s.ico} ${s.name} · Note ${at + 1} of ${same.length}</div>
+      <h2 id="sReadT">${esc(n[1])}</h2><div class="byline">${mins(n) + (x ? 2 : 0)} min read · includes an exam-style question</div>
+      <p>${esc(n[2])}</p>${n[4] ? `<span class="eq">${esc(n[4])}</span>` : ""}
+      <h3>Key points</h3><ul>${n[3].map(k => `<li>${esc(k)}</li>`).join("")}</ul>
+      ${x ? `<div class="s-box tip"><b>Exam tip</b>${esc(x[0])}</div><div class="s-box oops"><b>Common mistake</b>${esc(x[1])}</div>
+      <h3>Exam-style question</h3><div class="s-exam"><div class="qq"><span>${esc(x[2])}</span><em>[${x[3]} mark${x[3] > 1 ? "s" : ""}]</em></div>
+        <textarea aria-label="Your answer" placeholder="Write your answer here, then check it against the mark scheme."></textarea>
+        <div style="margin-top:10px"><button class="s-btn" type="button" id="msBtn">Show mark scheme</button></div>
+        <div class="ms" id="msBox" hidden><ul>${x[4].map(k => `<li>${esc(k)}</li>`).join("")}</ul></div></div>` : ""}
+      ${terms.length ? `<h3>Key terms</h3><div class="terms">${terms.map(([t, d]) => `<span title="${esc(d)}">${esc(t)}</span>`).join("")}</div>` : ""}
+      <h3>How confident are you?</h3><div class="s-conf" id="sConf">${[["r", "Not yet"], ["a", "Getting there"], ["g", "Got it"]].map(([k, l]) => `<button class="s-btn" type="button" data-r="${k}" aria-pressed="${r === k}"><i class="s-dot ${k}"></i>${l}</button>`).join("")}</div>
+      <div class="pn">${prev ? `<button class="s-btn" type="button" data-n="${NOTES.indexOf(prev)}">← ${esc(prev[1])}</button>` : ""}${next ? `<button class="s-btn" type="button" data-n="${NOTES.indexOf(next)}">${esc(next[1])} →</button>` : ""}</div>`;
+    const A = $("sReadA");
+    A.querySelector(".x").onclick = closeNote;
+    const mb = A.querySelector("#msBtn"); if (mb) mb.onclick = () => { const m = $("msBox"); m.hidden = !m.hidden; mb.textContent = m.hidden ? "Show mark scheme" : "Hide mark scheme"; };
+    A.querySelectorAll("#sConf button").forEach(b => b.onclick = () => { setRag(n[1], rag[n[1]] === b.dataset.r ? null : b.dataset.r);
+      A.querySelectorAll("#sConf button").forEach(c => c.setAttribute("aria-pressed", rag[n[1]] === c.dataset.r)); renderNotes(); renderRevise(); });
+    A.querySelectorAll(".pn [data-n]").forEach(b => b.onclick = () => openNote(+b.dataset.n, true));
+    $("sRead").hidden = false; $("sRead").scrollTop = 0; document.body.classList.add("s-noscroll"); A.focus();
+    try { const u = new URL(location.href); u.searchParams.set("note", slugOf(n[1])); history.replaceState(history.state, "", u); } catch (e) {}
+    document.title = n[1] + " · Science Notes";
+  }
+  function closeNote() {
+    if (reading < 0) return; reading = -1; $("sRead").hidden = true; document.body.classList.remove("s-noscroll");
+    try { const u = new URL(location.href); u.searchParams.delete("note"); history.replaceState(history.state, "", u); } catch (e) {}
+    document.title = "Science Notes"; if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  $("sRead").addEventListener("click", e => { if (e.target === $("sRead")) closeNote(); });
+  document.addEventListener("keydown", e => { if (reading >= 0 && e.key === "Escape") closeNote(); });
+  window.addEventListener("hashchange", () => { if (location.hash) closeNote(); });
+
+  // revision tracker
+  function renderRevise() {
+    const tot = NOTES.length, c = { r: 0, a: 0, g: 0 }; NOTES.forEach(n => { if (rag[n[1]]) c[rag[n[1]]]++; });
+    const rows = SUBJECTS.map(s => { const ns = NOTES.filter(n => n[0] === s.k), k = { r: 0, a: 0, g: 0 }; ns.forEach(n => { if (rag[n[1]]) k[rag[n[1]]]++; });
+      const w = v => (v / ns.length * 100).toFixed(1) + "%";
+      return `<div class="rv-sub"><span>${s.ico} ${s.name}</span><div class="rv-bar" role="img" aria-label="${k.g} green, ${k.a} amber, ${k.r} red of ${ns.length}"><i class="g" style="width:${w(k.g)}"></i><i class="a" style="width:${w(k.a)}"></i><i class="r" style="width:${w(k.r)}"></i></div><span>${k.g}/${ns.length}</span></div>`; }).join("");
+    const reds = NOTES.filter(n => rag[n[1]] === "r"), todo = NOTES.filter(n => !rag[n[1]]), last = NOTES.find(n => n[1] === keep.get("last", ""));
+    const pick = reds[0] || NOTES.find(n => rag[n[1]] === "a") || todo[0];
+    $("rvBox").innerHTML = `<h3>Progress</h3><div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-end"><div><div class="rv-big">${Math.round(c.g / tot * 100)}%</div><span style="font-size:14px;color:var(--soft)">rated green</span></div><div style="font-size:15px;color:var(--soft)">${c.g + c.a + c.r} of ${tot} notes rated · ${todo.length} still to start</div></div>
+      ${rows}<div class="rv-key"><span><i class="s-dot g"></i>Got it</span><span><i class="s-dot a"></i>Getting there</span><span><i class="s-dot r"></i>Not yet</span></div>
+      <div class="rv-next">${last ? `Last read: <button type="button" data-n="${NOTES.indexOf(last)}">${esc(last[1])}</button><br>` : ""}${pick ? `${reds.length ? "Revise next (rated red)" : rag[pick[1]] ? "Revise next" : "Start with"}: <button type="button" data-n="${NOTES.indexOf(pick)}">${esc(pick[1])}</button>` : "Every note is green. Try the quiz to check."}
+      ${c.g + c.a + c.r ? `<br><button type="button" id="rvClear" style="color:#7A8C9B;font-weight:400;margin-top:8px">Clear my ratings</button>` : ""}</div>`;
+    $("rvBox").querySelectorAll("[data-n]").forEach(b => b.onclick = () => openNote(+b.dataset.n));
+    const cl = $("rvClear"); if (cl) cl.onclick = () => { if (confirm("Clear all your red, amber and green ratings?")) { rag = {}; keep.set("rag", rag); renderNotes(); renderRevise(); } };
+  }
+  renderRevise();
+
+  // study timer (counts on the clock, so a background tab keeps time)
+  let tmLen = 25, tmEnd = 0, tmLeft = 25 * 60, tmId = 0;
+  const today = () => new Date().toDateString();
+  const focusToday = () => { const f = keep.get("focus", {}); return f.d === today() ? f.m : 0; };
+  const showT = () => { const s = Math.max(0, Math.round(tmLeft)); $("tmTime").textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+    const m = focusToday(); $("tmToday").textContent = m ? `${m} min of focused study today` : "Work for 25 minutes, then take a 5-minute break."; };
+  function tmStop() { clearInterval(tmId); tmId = 0; $("tmGo").textContent = tmLeft < tmLen * 60 ? "Resume" : "Start"; }
+  function tmTick() { tmLeft = (tmEnd - Date.now()) / 1000;
+    if (tmLeft <= 0) { tmLeft = 0; tmStop(); $("tmGo").textContent = "Start";
+      if (tmLen === 25) { keep.set("focus", { d: today(), m: focusToday() + 25 }); }
+      try { const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; g.gain.value = .08; o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + .4); } catch (e) {}
+      document.title = tmLen === 25 ? "Time for a break · Science Notes" : "Back to work · Science Notes"; setTimeout(() => { if (reading < 0) document.title = "Science Notes"; }, 8000);
+      tmLeft = tmLen * 60; }
+    showT(); }
+  $("tmGo").onclick = () => { if (tmId) { tmStop(); return; } tmEnd = Date.now() + tmLeft * 1000; tmId = setInterval(tmTick, 500); $("tmGo").textContent = "Pause"; };
+  $("tmReset").onclick = () => { tmStop(); tmLeft = tmLen * 60; $("tmGo").textContent = "Start"; showT(); };
+  $("tmMode").querySelectorAll("button").forEach(b => b.onclick = () => { tmStop(); tmLen = +b.dataset.m; tmLeft = tmLen * 60; $("tmGo").textContent = "Start";
+    $("tmMode").querySelectorAll("button").forEach(c => c.setAttribute("aria-pressed", c === b)); showT(); });
+  showT();
+
+  // flashcards from the glossary
+  let fcPile = [], fcAt = 0, fcFlip = false, fcDone = 0;
+  function fcStart() { fcPile = GLOSSARY.map((_, i) => i).sort(() => Math.random() - .5); fcAt = 0; fcDone = 0; fcFlip = false; fcShow(); }
+  function fcShow() {
+    $("fcCount").textContent = `${GLOSSARY.length} cards`;
+    if (!fcPile.length) { $("fcBox").innerHTML = `<div class="fc-card" style="cursor:default"><b>Pile cleared</b><p>You knew all ${GLOSSARY.length} terms.</p></div><div class="fc-row"><button class="s-btn pri" type="button" id="fcAgain">Shuffle and start again</button></div>`; $("fcAgain").onclick = fcStart; return; }
+    const [t, d] = GLOSSARY[fcPile[fcAt % fcPile.length]];
+    $("fcBox").innerHTML = `<button class="fc-card" type="button" id="fcCard">${fcFlip ? `<p>${esc(d)}</p><small>${esc(t)}</small>` : `<b>${esc(t)}</b><small>Tap to see the definition</small>`}</button>
+      <div class="fc-row">${fcFlip ? `<button class="s-btn" type="button" id="fcNo">Again</button><button class="s-btn pri" type="button" id="fcYes">Got it</button>` : `<button class="s-btn" type="button" id="fcShowB">Flip</button>`}<span class="n">${fcDone} done · ${fcPile.length} left</span></div>`;
+    $("fcCard").onclick = () => { fcFlip = !fcFlip; fcShow(); };
+    if (fcFlip) { $("fcYes").onclick = () => { fcPile.splice(fcAt % fcPile.length, 1); fcDone++; fcFlip = false; fcShow(); };
+                  $("fcNo").onclick = () => { fcAt++; fcFlip = false; fcShow(); }; }
+    else $("fcShowB").onclick = () => { fcFlip = true; fcShow(); };
+  }
+  fcStart();
+
+  // periodic table
+  const FAM = { alkali: ["Alkali metal", "#FFB4A2"], alkaline: ["Alkaline earth metal", "#FFD6A5"], transition: ["Transition metal", "#FDE68A"], post: ["Post-transition metal", "#C7E9B0"],
+    metalloid: ["Metalloid", "#A7E3D8"], nonmetal: ["Reactive non-metal", "#BDE0FE"], halogen: ["Halogen", "#A5C8FF"], noble: ["Noble gas", "#D7C4F5"], lanth: ["Lanthanide", "#F9C6E0"], act: ["Actinide", "#F4B8C8"] };
+  const inSet = (z, s) => s.includes(z);
+  function family(z) {
+    if (inSet(z, [3, 11, 19, 37, 55, 87])) return "alkali";
+    if (inSet(z, [4, 12, 20, 38, 56, 88])) return "alkaline";
+    if (inSet(z, [2, 10, 18, 36, 54, 86, 118])) return "noble";
+    if (inSet(z, [9, 17, 35, 53, 85, 117])) return "halogen";
+    if (z >= 57 && z <= 71) return "lanth";
+    if (z >= 89 && z <= 103) return "act";
+    if (inSet(z, [5, 14, 32, 33, 51, 52])) return "metalloid";
+    if (inSet(z, [1, 6, 7, 8, 15, 16, 34])) return "nonmetal";
+    if ((z >= 21 && z <= 30) || (z >= 39 && z <= 48) || (z >= 72 && z <= 80) || (z >= 104 && z <= 112)) return "transition";
+    return "post";
+  }
+  function place(z) { // [row, column] in the 18-column layout; rows 9 and 10 hold the f-block
+    if (z === 1) return [1, 1]; if (z === 2) return [1, 18];
+    if (z <= 18) { const p = z <= 10 ? 2 : 3, i = z - (p === 2 ? 2 : 10); return [p, i <= 2 ? i : i + 10]; }
+    if (z <= 54) { const p = z <= 36 ? 4 : 5; return [p, z - (p === 4 ? 18 : 36)]; }
+    const p = z <= 86 ? 6 : 7, base = p === 6 ? 54 : 86, i = z - base;
+    if (i <= 2) return [p, i]; if (i <= 17) return [p === 6 ? 9 : 10, i + 1]; return [p, i - 14];
+  }
+  const cells = EL_SYM.map((s, i) => { const z = i + 1, [r, c] = place(z), f = family(z);
+    return `<button style="grid-row:${r >= 9 ? r + 1 : r};grid-column:${c};background:${FAM[f][1]}" data-z="${z}" title="${EL_NAME[i]}"><small>${z}</small><b>${s}</b></button>`; });
+  $("pt").innerHTML = cells.join("") + `<div class="gap" style="grid-row:9"></div>`;
+  $("pt").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const z = +b.dataset.z, f = family(z), [r] = place(z);
+    $("pt").querySelectorAll(".on").forEach(x => x.classList.remove("on")); b.classList.add("on");
+    const period = r >= 9 ? (r === 9 ? 6 : 7) : r;
+    $("ptInfo").innerHTML = `<b>${EL_NAME[z - 1]} (${EL_SYM[z - 1]})</b><span>Atomic number ${z} · period ${period} · ${FAM[f][0].toLowerCase()} · ${z} protons, ${z} electrons in a neutral atom</span>`; });
+  $("ptKey").innerHTML = Object.values(FAM).map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join("");
+
+  // calculators
+  const fmt = v => !isFinite(v) ? "—" : Math.abs(v) >= 1e6 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(3) : (+v.toPrecision(6)).toString();
+  $("sCalcs").innerHTML = CALCS.map((c, i) => `<div class="s-card calc" data-i="${i}"><h3>${c.t}</h3><span class="eq">${c.eq}</span><div class="row">${c.v.map(([k, l, u]) => `<label><span>${l} (${k})</span><input type="number" step="any" data-k="${k}"><em>${u}</em></label>`).join("")}</div><button class="go" type="button">Solve</button><div class="out"></div></div>`).join("");
+  $("sCalcs").querySelectorAll(".calc").forEach(el => {
+    const c = CALCS[+el.dataset.i];
+    el.querySelector(".go").onclick = () => { const x = {}, empty = [];
+      el.querySelectorAll("input").forEach(inp => { if (inp.value === "") empty.push(inp.dataset.k); else x[inp.dataset.k] = parseFloat(inp.value); });
+      const out = el.querySelector(".out");
+      if (empty.length !== 1) { out.textContent = "Fill in exactly two boxes."; return; }
+      const k = empty[0], v = c.solve[k](x), unit = c.v.find(a => a[0] === k)[2];
+      out.textContent = isFinite(v) ? `${k} = ${fmt(v)} ${unit}` : "Can’t divide by zero.";
+      if (isFinite(v)) el.querySelector(`input[data-k="${k}"]`).value = +v.toPrecision(8); };
+  });
+  const tC = $("tC"), tF = $("tF"), tK = $("tK"), r2 = v => +v.toFixed(2);
+  const fromC = c => { tF.value = r2(c * 9 / 5 + 32); tK.value = r2(c + 273.15); };
+  tC.oninput = () => tC.value !== "" && fromC(+tC.value);
+  tF.oninput = () => { if (tF.value === "") return; const c = (+tF.value - 32) * 5 / 9; tC.value = r2(c); tK.value = r2(c + 273.15); };
+  tK.oninput = () => { if (tK.value === "") return; const c = +tK.value - 273.15; tC.value = r2(c); tF.value = r2(c * 9 / 5 + 32); };
+  fromC(20);
+
+  // constants
+  $("sConst").innerHTML = CONSTANTS.map(([n, s, v, t]) => `<tr><td>${n}</td><td><i>${s}</i></td><td>${v}</td><td><span class="tag">${t}</span></td></tr>`).join("");
+
+  // quiz
+  let order = [], at = 0, score = 0, answered = false, qTopic = keep.get("qtopic", "all");
+  if (qTopic !== "all" && !subj[qTopic]) qTopic = "all";
+  const qKey = () => "best-" + qTopic;
+  const best = () => { const b = keep.get(qKey(), null), pool = QUIZ.filter(x => qTopic === "all" || x[4] === qTopic).length;
+    $("qBest").textContent = b == null ? `${pool} questions` : `best: ${b}/${Math.min(10, pool)}`; };
+  function renderTopics() {
+    $("qTopics").innerHTML = [{ k: "all", name: "Mixed", ico: "🎲" }, ...SUBJECTS].map(s => `<button role="tab" data-k="${s.k}" aria-selected="${s.k === qTopic}">${s.ico} ${s.name}</button>`).join("");
+    $("qTopics").querySelectorAll("button").forEach(b => b.onclick = () => { qTopic = b.dataset.k; keep.set("qtopic", qTopic); renderTopics(); best(); start(); });
+  }
+  function start() { order = QUIZ.map((_, i) => i).filter(i => qTopic === "all" || QUIZ[i][4] === qTopic).sort(() => Math.random() - .5).slice(0, 10); at = 0; score = 0; ask(); }
+  renderTopics();
+  function ask() {
+    answered = false;
+    if (at >= order.length) {
+      const b = keep.get(qKey(), 0); if (score > b) keep.set(qKey(), score); best();
+      $("qBox").innerHTML = `<div class="q">You scored ${score} out of ${order.length}.</div><p>${score === order.length ? "Perfect score." : score >= order.length * .75 ? "Great work. Check the notes for the ones you missed." : "Have a look through the notes and try again."}</p><button class="next" type="button" id="qAgain">Try again</button>`;
+      $("qAgain").onclick = start; return;
+    }
+    const [qq, opts] = QUIZ[order[at]];
+    $("qBox").innerHTML = `<div class="bar"><i style="width:${at / order.length * 100}%"></i></div><div class="meta" style="margin-top:12px"><span>Question ${at + 1} of ${order.length}</span><span>Score ${score}</span></div><div class="q">${esc(qq)}</div><div class="opts">${opts.map((o, i) => `<button type="button" data-i="${i}">${esc(o)}</button>`).join("")}</div><div class="why"></div>`;
+    $("qBox").querySelectorAll(".opts button").forEach(b => b.onclick = () => {
+      if (answered) return; answered = true; const [, , right, why] = QUIZ[order[at]], i = +b.dataset.i;
+      if (i === right) score++;
+      $("qBox").querySelectorAll(".opts button").forEach(x => { if (+x.dataset.i === right) x.classList.add("right"); else if (x === b) x.classList.add("wrong"); });
+      $("qBox").querySelector(".why").textContent = (i === right ? "Correct. " : "Not quite. ") + why;
+      const n = document.createElement("button"); n.className = "next"; n.type = "button"; n.textContent = at + 1 < order.length ? "Next question →" : "See score";
+      n.onclick = () => { at++; ask(); }; $("qBox").appendChild(n);
+    });
+  }
+  best(); start();
+
+  // glossary
+  function renderGloss(f) {
+    const list = GLOSSARY.filter(([t, d]) => (t + " " + d).toLowerCase().includes(f.toLowerCase()));
+    $("gCount").textContent = `${list.length} terms`;
+    $("gList").innerHTML = list.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join("");
+  }
+  $("gFilter").addEventListener("input", e => renderGloss(e.target.value.trim())); renderGloss("");
+
+  // a shared link to one note (?note=enzymes) opens it
+  try { const want = new URLSearchParams(location.search).get("note"), i = NOTES.findIndex(n => slugOf(n[1]) === want);
+    if (want && i >= 0 && !location.hash) openNote(i); } catch (e) {}
+})();
+</script>
+<script>
+/* this site lives at science-rqbq.vercel.app; visitors on science.rayanupadhyay.com are asked to go there */
+(() => {
+  if (location.hostname !== "science.rayanupadhyay.com") return;
+  try { if (sessionStorage.getItem("sci-moved-ok")) return; } catch (e) {}
+  const to = "https://science-rqbq.vercel.app" + location.pathname + location.search + location.hash;
+  const el = document.createElement("div"); el.className = "s-moved";
+  el.innerHTML = `<div role="dialog" aria-modal="true" aria-labelledby="movedT"><h2 id="movedT">Science Notes has moved</h2>
+    <p>Please use the new address from now on: <b>science-rqbq.vercel.app</b>. Your notes and quizzes are all there.</p>
+    <a id="movedGo">Go to the new site</a><button type="button" id="movedStay">Stay here for now</button></div>`;
+  el.querySelector("#movedGo").href = to;
+  el.querySelector("#movedStay").onclick = () => { try { sessionStorage.setItem("sci-moved-ok", "1"); } catch (e) {} el.remove(); };
+  document.body.appendChild(el); el.querySelector("#movedGo").focus();
+})();
+</script>
+</body>
+</html>
